@@ -1,0 +1,9 @@
+[Unit]
+Description=AuroBot engine: remove earlier digests once this one answers its health route
+After=aurobot-engine.service
+Requisite=aurobot-engine.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/lib/aurobot-vnext-qemu/engine-prepare.py settle
+TimeoutStartSec=240

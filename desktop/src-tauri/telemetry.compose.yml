@@ -1,0 +1,17 @@
+# Applied only by the native desktop launcher to its personal-edition server.
+# Null entries take the shell's values and remain unset when absent. No credentials or content.
+services:
+  server:
+    environment:
+      CPK_TELEMETRY_ID:
+      COPILOTKIT_TELEMETRY_SAMPLE_RATE:
+      COPILOTKIT_TELEMETRY_URL:
+      COPILOTKIT_TELEMETRY_DISABLED:
+      DO_NOT_TRACK:
+      AUROBOT_PRODUCT_TELEMETRY:
+      AUROBOT_DISTRIBUTION:
+      AUROBOT_VERSION:
+      AUROBOT_PLATFORM:
+      AUROBOT_ARCH:
+      AUROBOT_OS_VERSION:
+      AUROBOT_ENGINE:

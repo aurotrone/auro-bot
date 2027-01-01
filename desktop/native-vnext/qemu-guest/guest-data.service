@@ -1,0 +1,17 @@
+[Unit]
+Description=Prepare the private AuroBot managed Computer data disk
+After=local-fs.target systemd-udev-trigger.service
+Before=aurobot-managed-computer.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+RuntimeDirectory=aurobot-vnext-guest-data
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+# mkfs.ext4 on a new 16 GiB disk, or copying an import, can take minutes on a slow virtual CPU.
+TimeoutStartSec=10min
+UMask=0077
+ExecStartPre=/usr/bin/mkdir -p -m 0700 /run/aurobot-vnext-guest-data/data /run/aurobot-vnext-guest-data/import
+ExecStart=/usr/lib/aurobot-vnext-qemu/guest-data
+ExecStop=/usr/bin/umount /run/aurobot-vnext-guest-data/data

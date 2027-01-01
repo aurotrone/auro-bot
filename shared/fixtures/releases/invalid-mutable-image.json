@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "distribution": {
+    "id": "acme.aurobot",
+    "repository": "acme/aurobot",
+    "channel": "stable"
+  },
+  "version": "v0.3.0",
+  "source": {
+    "commit": "3333333333333333333333333333333333333333",
+    "upstreamRepository": "CopilotKit/aurobot",
+    "upstreamCommit": "4444444444444444444444444444444444444444",
+    "modified": true
+  },
+  "artifacts": {
+    "source": {
+      "url": "https://github.com/acme/aurobot/releases/download/v0.3.0/aurobot-source.tar.gz",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "images": {
+      "server": {
+        "reference": "ghcr.io/acme/aurobot-server:latest"
+      },
+      "agent-computer": {
+        "reference": "ghcr.io/acme/aurobot-agent-computer@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  "compatibility": {
+    "launcherApi": 1,
+    "configSchema": 1,
+    "extensionApi": 1,
+    "database": {
+      "from": ["aurobot-db-1"],
+      "to": "aurobot-db-1",
+      "rollbackCompatible": true
+    },
+    "intelligenceCapabilities": ["conversations.v1"]
+  },
+  "upgrade": {
+    "fromVersions": ["v0.2.0"],
+    "requiresDowntime": true,
+    "recovery": "restart-previous"
+  }
+}

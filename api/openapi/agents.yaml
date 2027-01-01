@@ -1,0 +1,1774 @@
+# Agents: the agents an organization's Bots hand work to, and each Bot's delegation.
+#
+# One area of AuroBot's REST API. `bun run api:bundle` joins every area with common.yaml into
+# api/openapi.yaml, the file every client and check reads. See api/README.md.
+#
+# The path noun is `bot-agents`, not `agents`: Intelligence's API already uses `agentId` for the
+# runtime agent a thread ran on (in AuroBot, a Bot), and names under an organization that are not a
+# Bot's could one day be Intelligence's. Intelligence has no Bots, so a `bot-` name cannot collide.
+paths:
+  /api/v2/organizations/{organizationId}/bot-agents:
+    parameters:
+      - $ref: './common.yaml#/components/parameters/OrganizationId'
+    get:
+      tags: [Agents]
+      operationId: listBotAgents
+      summary: List agents
+      description: >-
+        Return one page of the agents the caller can see: the organization's
+        public agents and the caller's own private ones, oldest first, and by
+        id among agents made at the same moment. Somebody else's private agent
+        is never among them. scope=organization lists every agent in the
+        organization, people's private ones included, for an admin's screens;
+        it is refused to anybody who is not an admin of the organization. A
+        missing cursor starts at the first page and nextCursor null ends the
+        list.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:read]
+        - apiKey: []
+      parameters:
+        - name: scope
+          in: query
+          description: >-
+            Whose agents: caller, the agents the caller can see; organization,
+            every agent in the organization, for an admin of it only.
+          schema:
+            type: string
+            enum: [caller, organization]
+            default: caller
+        - $ref: './common.yaml#/components/parameters/Limit'
+        - $ref: './common.yaml#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: One page of agents.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentPage'
+              examples:
+                lastPage:
+                  $ref: '#/components/examples/BotAgentPageLast'
+        '400':
+          $ref: './common.yaml#/components/responses/InvalidRequest'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: './common.yaml#/components/responses/Forbidden'
+        '404':
+          $ref: './common.yaml#/components/responses/OrganizationNotFound'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+    post:
+      tags: [Agents]
+      operationId: createBotAgent
+      summary: Add an agent
+      description: >-
+        Add an agent for Bots to hand work to. kind aurobot runs inside
+        AuroBot, on the model given or the organization's default. kind
+        address runs at an AG-UI address, which the server checks before
+        saving; a key, when given, is stored encrypted and never returned.
+        Anybody may add a private agent, for their own Bots; only an admin of
+        the organization may add a public one, which every member's Bots may
+        use. A repeated request with the same Idempotency-Key and body returns
+        the first result.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBotAgentRequest'
+            examples:
+              aurobot:
+                summary: AuroBot's own agent, on a model of its own.
+                value:
+                  name: Researcher
+                  description: Deep research on the web and in the person's apps, with sources.
+                  visibility: public
+                  kind: aurobot
+                  model: null
+              address:
+                summary: An agent somebody runs themselves, behind a key.
+                value:
+                  name: Pipeline analyst
+                  description: Reads the sales pipeline and forecasts the quarter.
+                  visibility: private
+                  kind: address
+                  endpoint: https://agents.example.com/ag-ui
+                  auth:
+                    header: Authorization
+                    value: Bearer example-key
+                  harness: langgraph
+                  skills:
+                    - name: Forecast
+                      description: Forecasts the quarter from the open deals.
+                      examples: [What will we close this quarter?]
+      responses:
+        '201':
+          description: The agent was added.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            Location:
+              description: The new agent's address.
+              schema:
+                type: string
+              example: /api/v2/organizations/default/bot-agents/bag_4f7c1e2a9d0b4c63
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentResponse'
+              examples:
+                created:
+                  $ref: '#/components/examples/CreatedBotAgent'
+        '400':
+          $ref: '#/components/responses/InvalidBotAgent'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/BotAgentForbidden'
+        '404':
+          $ref: './common.yaml#/components/responses/OrganizationNotFound'
+        '409':
+          $ref: './common.yaml#/components/responses/IdempotencyConflict'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/v2/organizations/{organizationId}/bot-agents/{botAgentId}:
+    parameters:
+      - $ref: './common.yaml#/components/parameters/OrganizationId'
+      - $ref: '#/components/parameters/BotAgentId'
+    get:
+      tags: [Agents]
+      operationId: getBotAgent
+      summary: Read one agent
+      description: >-
+        Return one agent the caller can see. An agent that does not exist, was
+        deleted, or is private to somebody else is not found.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:read]
+        - apiKey: []
+      responses:
+        '200':
+          description: The agent.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentResponse'
+              examples:
+                aurobot:
+                  $ref: '#/components/examples/AuroBotAgent'
+        '400':
+          $ref: './common.yaml#/components/responses/InvalidRequest'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: './common.yaml#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/BotAgentNotFound'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+    patch:
+      tags: [Agents]
+      operationId: updateBotAgent
+      summary: Change an agent
+      description: >-
+        Replace an agent's name, description and visibility, which are all
+        required, and change any optional field that is present. An absent
+        endpoint, key, model or skills leaves that setting as it is, so an edit
+        to a name never drops a key. Only whoever may manage the agent may
+        change it: its owner for a private one, an admin for a public one.
+        Only an admin may make an agent public. kind cannot change. Every Bot
+        that uses the agent runs on the change from its next turn.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBotAgentRequest'
+            examples:
+              rename:
+                value:
+                  name: Research desk
+                  description: Deep research on the web and in the person's apps, with sources.
+                  visibility: public
+      responses:
+        '200':
+          description: The changed agent.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentResponse'
+              examples:
+                renamed:
+                  $ref: '#/components/examples/CreatedBotAgent'
+        '400':
+          $ref: '#/components/responses/InvalidBotAgent'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/BotAgentForbidden'
+        '404':
+          $ref: '#/components/responses/BotAgentNotFound'
+        '409':
+          $ref: './common.yaml#/components/responses/IdempotencyConflict'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+    delete:
+      tags: [Agents]
+      operationId: deleteBotAgent
+      summary: Delete an agent
+      description: >-
+        Delete an agent and retire its key and callback token. It is taken off
+        every Bot that may use it. Refused, with BOT_AGENT_IN_USE, while it is
+        the only agent of any Bot, deleted Bots aside: give that Bot another
+        agent first. The refusal names those Bots the caller can see and
+        only counts the rest. Only whoever may manage the agent may delete it. Task
+        threads it worked in stay readable. An agent that is already deleted
+        is not found.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      responses:
+        '204':
+          description: The agent was deleted.
+          headers:
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+        '400':
+          $ref: './common.yaml#/components/responses/InvalidRequest'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/BotAgentForbidden'
+        '404':
+          $ref: '#/components/responses/BotAgentNotFound'
+        '409':
+          $ref: '#/components/responses/BotAgentInUse'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/v2/organizations/{organizationId}/bot-agents/{botAgentId}/issue-callback-token:
+    parameters:
+      - $ref: './common.yaml#/components/parameters/OrganizationId'
+      - $ref: '#/components/parameters/BotAgentId'
+    post:
+      tags: [Agents]
+      operationId: issueBotAgentCallbackToken
+      summary: Issue an agent's callback token
+      description: >-
+        Give an agent at an address a new credential for calling AuroBot's
+        tools back, and return it this once: it is never returned again, and
+        the audit trail records that one was issued, never what it is. Issuing
+        one for an agent that has one replaces it, which is how a leaked token
+        is retired. A call made with it is allowed only for a run of a Bot
+        that may use this agent, as the person that run is for. Only whoever
+        may manage the agent may issue one. An agent that runs inside AuroBot,
+        or at an address AuroBot runs itself, needs none and is refused.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: The new token, shown once.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentCallbackToken'
+              examples:
+                issued:
+                  $ref: '#/components/examples/BotAgentCallbackTokenExample'
+        '400':
+          $ref: '#/components/responses/InvalidBotAgent'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/BotAgentForbidden'
+        '404':
+          $ref: '#/components/responses/BotAgentNotFound'
+        '409':
+          $ref: './common.yaml#/components/responses/IdempotencyConflict'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/v2/organizations/{organizationId}/bot-agents/{botAgentId}/revoke-callback-token:
+    parameters:
+      - $ref: './common.yaml#/components/parameters/OrganizationId'
+      - $ref: '#/components/parameters/BotAgentId'
+    post:
+      tags: [Agents]
+      operationId: revokeBotAgentCallbackToken
+      summary: Revoke an agent's callback token
+      description: >-
+        Take away an agent's credential for calling AuroBot's tools back. It
+        still answers in a conversation; it can't reach anything outside one.
+        Only whoever may manage the agent may revoke it. Revoking a token that
+        is not there changes nothing.
+      security:
+        - webSession: []
+        - appOAuth: [bot-agents:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: The agent, with no callback token.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotAgentResponse'
+              examples:
+                revoked:
+                  $ref: '#/components/examples/CreatedBotAgent'
+        '400':
+          $ref: './common.yaml#/components/responses/InvalidRequest'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/BotAgentForbidden'
+        '404':
+          $ref: '#/components/responses/BotAgentNotFound'
+        '409':
+          $ref: './common.yaml#/components/responses/IdempotencyConflict'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/v2/organizations/{organizationId}/bots/{botId}/delegation:
+    parameters:
+      - $ref: './common.yaml#/components/parameters/OrganizationId'
+      - $ref: './common.yaml#/components/parameters/BotId'
+    get:
+      tags: [Agents]
+      operationId: getBotDelegation
+      x-aurobot-singleton: true
+      summary: Read a Bot's delegation
+      description: >-
+        Return how a Bot the caller can see works: on its own agent (mode
+        self, every Bot made before agents were a list), or handing work to
+        the agents it may use (mode orchestrate). The first agent is its
+        default: a Bot in mode self runs on it, and a Bot in mode orchestrate
+        hands it work the Bot names no agent for and every run nobody is
+        waiting on (a routine, a check-in, a goal, another Bot's hand-off, a
+        group conversation). Whoever uses a Bot uses its agents: an agent that
+        is private to the Bot's owner still does the work for everybody the
+        Bot is shared with, and to anybody else it is named Private agent,
+        with its description withheld. An agent that was deleted, or that the
+        Bot's owner can no longer use, is listed with available false, and
+        the Bot hands it nothing.
+      security:
+        - webSession: []
+        - appOAuth: [bots:read]
+        - apiKey: []
+      responses:
+        '200':
+          description: The Bot's delegation.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotDelegation'
+              examples:
+                self:
+                  $ref: '#/components/examples/SelfBotDelegation'
+                orchestrate:
+                  $ref: '#/components/examples/OrchestratingBotDelegation'
+        '400':
+          $ref: './common.yaml#/components/responses/InvalidRequest'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: './common.yaml#/components/responses/Forbidden'
+        '404':
+          $ref: './common.yaml#/components/responses/BotNotFound'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+    put:
+      tags: [Agents]
+      operationId: replaceBotDelegation
+      summary: Set a Bot's delegation
+      description: >-
+        Replace how a Bot works. Mode self takes exactly one agent, which the
+        Bot runs on with its apps, as every Bot did before agents were a list.
+        Mode orchestrate takes one to twenty agents, in order, the first being
+        the default: the Bot then answers on its own model with only the tools
+        for replying, reacting, finding a task's thread and handing work to an
+        agent, plus reading the person's memory, and each agent works with the
+        Bot's apps as the person who asked. model and effort are the Bot's own
+        when it orchestrates, one the model catalogue offers, or null for the
+        organization's default; they are ignored in mode self. instructions
+        steer how it hands work out and answers, and are read only in mode
+        orchestrate. Every agent named must be one the caller can see, or one
+        the Bot already has. Only
+        whoever may manage the Bot may change it, and a Bot that comes with
+        AuroBot cannot be changed.
+      security:
+        - webSession: []
+        - appOAuth: [bots:write]
+        - apiKey: []
+      parameters:
+        - $ref: './common.yaml#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceBotDelegationRequest'
+            examples:
+              orchestrate:
+                value:
+                  mode: orchestrate
+                  model: null
+                  effort: null
+                  instructions: Hand research to Researcher and anything about the pipeline to Pipeline analyst. Answer greetings yourself.
+                  agentIds: [bag_4f7c1e2a9d0b4c63, bag_9a2d7e1c3b5f4086]
+      responses:
+        '200':
+          description: The Bot's delegation after the change.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotDelegation'
+              examples:
+                orchestrate:
+                  $ref: '#/components/examples/OrchestratingBotDelegation'
+        '400':
+          $ref: '#/components/responses/InvalidBotDelegation'
+        '401':
+          $ref: './common.yaml#/components/responses/Unauthenticated'
+        '403':
+          $ref: './common.yaml#/components/responses/BotForbidden'
+        '404':
+          $ref: './common.yaml#/components/responses/BotNotFound'
+        '409':
+          $ref: './common.yaml#/components/responses/IdempotencyConflict'
+        '429':
+          $ref: './common.yaml#/components/responses/TooManyRequests'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/agent-tools/files:
+    post:
+      tags: [Bot callbacks]
+      operationId: uploadAgentFile
+      summary: Upload a file for a Bot's run
+      description: >-
+        A connected Bot's harness uploads a file it made, as the raw bytes of
+        the request body, and passes the answered fileId to send_file instead of
+        the file's contents, so no bytes go through the model or into the run's
+        history. The upload is the harness's, never the model's: the model holds
+        neither credential, and send_file's description tells it only that an
+        uploaded file goes by its fileId. send_file offers fileId, and is sent in
+        the run's tools on every request, only to a Bot holding a callback token
+        of its own. It proves itself with the same two credentials as POST
+        /api/agent-tools/call: the Bot's callback token in
+        x-aurobot-agent-token, and the run's signed aurobotRun, which /call
+        takes in its JSON body and this address, whose body is the file, takes
+        in x-aurobot-run. The file is checked as a person's upload
+        is: its type is read from its bytes and its name, it is held to the
+        limit for its kind (larger where AuroBot keeps files in an object
+        store), and a Word, Excel or PowerPoint file must be the file its name
+        says. It is held for the run's conversation, on no message, until
+        send_file sends it, and is deleted if it is not sent within the
+        install's staged-file window (a day by default,
+        STAGED_ATTACHMENT_HOURS). A Bot holds at most 32 unsent uploads for one
+        person. What is uploaded is also held to a most, sent files and files
+        sent with send_file by their contents counted too: 100 files and 2 GB
+        in one run, and 500 files and 10 GB for one person in the last 24
+        hours, across their runs and Bots. A file past a
+        count is answered 409, and one past the bytes left 413, each with a
+        detail that says which and that nothing was stored; a declared
+        Content-Length past the bytes left is refused before the body is
+        stored. send_file finds a fileId only among this Bot's own unsent
+        uploads for the run's person, in the run's conversation, while they are
+        still in it. A file uploaded as text under the name of a file that is
+        never text (a .mp4 or a .zip, say), or the base64 of a file uploaded as
+        text under a name of no type AuroBot reads, is held here and refused
+        when send_file sends it. The Bot, the conversation, the person's
+        membership and that cap are checked before the body is stored. A
+        check-in is refused 403, and an upload with no name or an undecodable
+        one 400, before its size is looked at: a caller that proved its run
+        gets that reason whatever the file's size. A file sent by its fileId
+        keeps the name it was uploaded under: a name given to send_file beside
+        it is not used, and the answer's note says so. Beside a fileId,
+        send_file refuses an argument it does not take, by its name. A
+        declared Content-Length over the largest file any kind may be, a file
+        over the limit for its kind, and a Word, Excel or PowerPoint file too
+        large once unpacked are each answered 413 with a detail that says which
+        and that nothing was stored, such as "results.zip is larger than the
+        1MB limit for files. Nothing was stored." A caller that proved its run
+        has the rest of its body read and thrown away before its 413 goes out,
+        so a client that writes its whole body before it reads the answer still
+        gets the detail. An upload declared larger than 128 MB is answered 413
+        without being read, and so is a declared length over the largest file
+        from a caller that has not proved its run (no or unknown
+        x-aurobot-agent-token, or no valid x-aurobot-run), in place of its 401
+        or 403: a client still writing may see the connection drop instead of
+        the answer, and should treat a connection dropped mid-upload of a file
+        that large as over AuroBot's limit. A body with no declared length
+        (chunked) is held to the limit for its kind as it arrives, after the
+        caller is proved; one refused for anything but its size is answered
+        with the rest of its body unread and its connection closed, so send a
+        Content-Length. A 413 closes the connection when the upload was not
+        read: one declared larger than 128 MB, or one declared larger than any
+        file from a caller that has not proved its run. A proved caller's 413
+        within 128 MB arrives after its body was read, and keeps the
+        connection. Not an organization's address, and takes no
+        Idempotency-Key:
+        the signed run says which organization, and an upload sent twice is two
+        held files. The copy never sent counts toward the Bot's 32 unsent
+        uploads for that person until the staged-file window deletes it, so a
+        harness does not resend an upload that was answered.
+      security:
+        - agentCallback: []
+      parameters:
+        - $ref: '#/components/parameters/AgentRun'
+        - $ref: '#/components/parameters/AgentFileName'
+      requestBody:
+        required: true
+        description: >-
+          The file's bytes, under any Content-Type. Content-Type is a claim
+          about them, read only where the name's extension names no picture,
+          text type or document AuroBot knows (no extension, or one such as
+          .zip, .bin or .mp4), and only when it names such a type itself; the
+          bytes decide. application/octet-stream claims nothing.
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+          '*/*':
+            schema:
+              type: string
+              format: binary
+      responses:
+        '201':
+          description: The file is held for the run, to send with send_file.
+          headers:
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentFile'
+              examples:
+                picture:
+                  value:
+                    fileId: 0f9a6c1e-4b8d-4e2a-9c3f-7d1b2e5a8c40
+                    name: site plan.png
+                    mimeType: image/png
+                    sizeBytes: 48213
+        '400':
+          $ref: '#/components/responses/AgentFileInvalid'
+        '401':
+          $ref: '#/components/responses/AgentNotProved'
+        '403':
+          $ref: '#/components/responses/AgentNotThisBot'
+        '404':
+          $ref: '#/components/responses/AgentRunConversationNotFound'
+        '409':
+          $ref: '#/components/responses/AgentFilesHeld'
+        '413':
+          $ref: './common.yaml#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/AgentFileUnsupported'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/AgentFileUnavailable'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+  /api/agent-tools/files/{attachmentId}:
+    parameters:
+      - name: attachmentId
+        in: path
+        required: true
+        description: >-
+          The file's attachment id, as AuroBot names it in the note about the
+          files on a message. One that is not a UUID answers 404, as one that
+          names nothing does.
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Bot callbacks]
+      operationId: downloadAgentFile
+      summary: Download a file of a Bot's run's conversation
+      description: >-
+        A connected Bot's harness reads the raw bytes of a file on a message in
+        the conversation its run is in: one a person attached, or one a Bot
+        sent. It proves itself as uploadAgentFile does. A file of any other
+        conversation, one not yet sent, an id that names nothing and an id that
+        is not a UUID at all answer 404, never 400, as do a run whose person has
+        left the conversation and a file whose contents AuroBot can no longer
+        find or whose stored copy is damaged (not the size AuroBot recorded),
+        before any of it is sent. The file comes back as a download, in the
+        type AuroBot recognised it as. A file of up to 8 MB comes with its
+        Content-Length; a larger one, which only an install with an object
+        store holds, may come chunked without one, and can still be cut off if
+        storage fails partway: a download that ends early, resets or stops
+        arriving has failed. Only GET reads a
+        file: a HEAD answers 405 with Allow: GET, reading nothing.
+      security:
+        - agentCallback: []
+      parameters:
+        - $ref: '#/components/parameters/AgentRun'
+      responses:
+        '200':
+          description: The file.
+          headers:
+            Content-Disposition:
+              description: attachment, with the file's name.
+              schema:
+                type: string
+            Content-Length:
+              description: >-
+                The file's size in bytes. Sent for a file of up to 8 MB; a
+                larger one may come chunked without it, so read it to its end.
+              schema:
+                type: integer
+            Cache-Control:
+              $ref: './common.yaml#/components/headers/PrivateNoStore'
+            X-Request-Id:
+              $ref: './common.yaml#/components/headers/RequestId'
+          content:
+            '*/*':
+              schema: {}
+        '401':
+          $ref: '#/components/responses/AgentNotProved'
+        '403':
+          $ref: '#/components/responses/AgentNotThisBot'
+        '404':
+          $ref: '#/components/responses/AgentFileNotFound'
+        '500':
+          $ref: './common.yaml#/components/responses/ServerError'
+        '503':
+          $ref: '#/components/responses/AgentFileUnavailable'
+        default:
+          $ref: './common.yaml#/components/responses/UnexpectedError'
+components:
+  parameters:
+    AgentRun:
+      name: x-aurobot-run
+      in: header
+      required: true
+      description: >-
+        The run's signed aurobotRun, as AuroBot sent it in the run's
+        forwardedProps. It is good only while its run is going, or for 2
+        minutes after the run ends, and only while the person the run is for
+        is still a member of the organization, not suspended or removed: past
+        that it is refused 401, however long it was minted for. While the
+        AuroBot server running the run has missed its heartbeats, a call
+        answers 503 with Retry-After instead: try again. Within those bounds,
+        with the Bot's own callback token, or the token of an agent on the
+        organization's list, it is good for at most 12 hours, or the
+        deployment's AGENT_RUN_ASSERTION_SECONDS. With the deployment-wide
+        token it is good for at most 10 minutes, or less if
+        AGENT_RUN_ASSERTION_SECONDS is shorter. Take it from the request being
+        answered: every request of the run carries a fresh one. AuroBot keeps
+        it under 8 KiB, so it always fits in this header: where the cards a
+        run's client declared (aurobotCards) would make it larger, their names
+        are left out of it, and a tool called back answers as for a client that
+        draws no card for it. A run whose own ids are too long to fit even then
+        (a runId or threadId of several kilobytes) fails as it starts rather
+        than being sent an aurobotRun no header can carry.
+      schema:
+        type: string
+        minLength: 1
+    AgentFileName:
+      name: x-aurobot-file-name
+      in: header
+      required: true
+      description: >-
+        The file's name with its extension, URL-encoded, such as
+        site%20plan.png. A path is cut to its last part. A name sent as raw
+        UTF-8 bytes is read as UTF-8 and then URL-decoded like any other, so a
+        "%" in it is still sent as %25. A name with bytes past ASCII that are
+        not UTF-8 is refused 400.
+      schema:
+        type: string
+        minLength: 1
+    BotAgentId:
+      name: botAgentId
+      in: path
+      required: true
+      description: The agent's id.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 200
+        pattern: \S
+      example: bag_4f7c1e2a9d0b4c63
+  schemas:
+    AgentFile:
+      type: object
+      description: A file a Bot's harness uploaded, held for its run until send_file sends it.
+      required: [fileId, name, mimeType, sizeBytes]
+      properties:
+        fileId:
+          type: string
+          format: uuid
+          description: Pass it to send_file as fileId. It is also the file's attachment id once sent.
+        name:
+          type: string
+          minLength: 1
+          description: >-
+            The name it is kept under, and sent under: a name given to
+            send_file beside the fileId is not used.
+        mimeType:
+          type: string
+          minLength: 1
+          description: The type AuroBot recognised from its bytes and its name.
+        sizeBytes:
+          type: integer
+          minimum: 1
+          description: The file's size in bytes, as it is kept.
+    BotAgentKind:
+      type: string
+      enum: [aurobot, address]
+      description: >-
+        aurobot: runs inside AuroBot. address: runs at an AG-UI address,
+        somebody's own or a framework AuroBot runs itself.
+    BotAgentVisibility:
+      type: string
+      enum: [public, private]
+      description: >-
+        public: every member's Bots may use it, and only an admin may make one.
+        private: only its owner's Bots may use it.
+    BotAgentSkill:
+      type: object
+      description: >-
+        One thing the agent is good at, in the shape of an A2A Agent Card's
+        skill. A Bot reads its agents' skills when it decides which to hand
+        work to.
+      additionalProperties: false
+      required: [name, description]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: \S
+          description: The skill's name, 1 to 80 characters once trimmed.
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: \S
+          description: What it does, 1 to 500 characters once trimmed.
+        examples:
+          type: array
+          maxItems: 5
+          description: Up to five things a person might ask for that it handles.
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+            pattern: \S
+    BotAgent:
+      type: object
+      description: >-
+        An agent as the caller sees it. canManage, mine and builtIn are the
+        server's verdicts for this caller; a client renders them and never
+        recomputes them. No secret is ever part of an agent: hasAuth and
+        hasCallbackToken say whether one is set.
+      required:
+        - id
+        - name
+        - description
+        - kind
+        - visibility
+        - endpoint
+        - model
+        - skills
+        - hasAuth
+        - hasCallbackToken
+        - builtIn
+        - canManage
+        - mine
+        - botCount
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          description: The agent's id.
+        name:
+          type: string
+          description: What the agent is called.
+        description:
+          type: string
+          description: >-
+            What it is good at, in its owner's words. A Bot reads it when it
+            decides which agent to hand work to.
+        kind:
+          $ref: '#/components/schemas/BotAgentKind'
+        visibility:
+          $ref: '#/components/schemas/BotAgentVisibility'
+        endpoint:
+          type: [string, 'null']
+          description: >-
+            The AG-UI address it runs at, as it was stored. Null for an agent
+            that runs inside AuroBot.
+        framework:
+          type: string
+          description: >-
+            What runs it, by the name a person reads ("LangChain", "AuroBot").
+            Absent when AuroBot doesn't know.
+        model:
+          type: [string, 'null']
+          description: >-
+            The model it runs on, for an agent whose model is AuroBot's to
+            choose. Null for the organization's default, or for an agent that
+            picks its own.
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/BotAgentSkill'
+        hasAuth:
+          type: boolean
+          description: Whether a key is set for its address. Never the key.
+        hasCallbackToken:
+          type: boolean
+          description: >-
+            Whether it holds a credential for calling AuroBot's tools back.
+            Never the credential.
+        builtIn:
+          type: boolean
+          description: >-
+            Whether AuroBot runs it, inside AuroBot or at an address AuroBot
+            started, so it needs no callback token of its own.
+        canManage:
+          type: boolean
+          description: Whether the caller may change and delete it.
+        mine:
+          type: boolean
+          description: Whether the caller added it.
+        botCount:
+          type: integer
+          minimum: 0
+          description: >-
+            How many of the Bots the caller can see may use it, deleted Bots
+            aside. A count only: which Bots is not said. With
+            scope=organization, every Bot in the organization.
+        createdAt:
+          type: string
+          format: date-time
+          description: When it was added.
+        updatedAt:
+          type: string
+          format: date-time
+          description: When it last changed.
+    BotAgentPage:
+      type: object
+      required: [agents, nextCursor]
+      properties:
+        agents:
+          type: array
+          items:
+            $ref: '#/components/schemas/BotAgent'
+        nextCursor:
+          type: [string, 'null']
+          maxLength: 4096
+          pattern: ^[A-Za-z0-9_-]+$
+          description: >-
+            Pass as cursor for the next page. Null ends the list. Written in
+            URL-safe base64, the only form the cursor parameter accepts.
+    BotAgentResponse:
+      type: object
+      required: [agent]
+      properties:
+        agent:
+          $ref: '#/components/schemas/BotAgent'
+    BotAgentKey:
+      type: object
+      description: >-
+        A key the agent's address sits behind. Write-only: stored encrypted and
+        never returned. A blank value sets no key.
+      additionalProperties: false
+      required: [value]
+      properties:
+        header:
+          type: string
+          maxLength: 200
+          pattern: ^[A-Za-z0-9-]*$
+          description: The header it is sent in. Blank or absent means Authorization.
+        value:
+          type: string
+          maxLength: 8000
+          writeOnly: true
+          description: The header's value.
+    BotAgentName:
+      type: string
+      minLength: 1
+      maxLength: 80
+      pattern: \S
+      description: What the agent is called, 1 to 80 characters once trimmed.
+    BotAgentDescription:
+      type: string
+      minLength: 1
+      maxLength: 1000
+      pattern: \S
+      description: >-
+        What it is good at, 1 to 1000 characters once trimmed. A Bot reads it
+        when it decides which agent to hand work to, so say what to send it.
+    BotAgentEndpoint:
+      type: string
+      description: >-
+        The AG-UI address it runs at: an absolute http or https address. An
+        address that fits can still be refused: the server refuses one this
+        organization may not reach, and one that does not answer a real AG-UI
+        run.
+      maxLength: 2048
+      format: uri
+      pattern: ^[Hh][Tt][Tt][Pp][Ss]?://
+    BotAgentModel:
+      type: [string, 'null']
+      minLength: 1
+      maxLength: 500
+      pattern: \S
+      description: >-
+        A model the catalogue offers, or null for the organization's default.
+        Read only for an agent whose model is AuroBot's to choose.
+    BotAgentSkills:
+      type: array
+      maxItems: 20
+      description: Up to twenty things it is good at. Absent on a change leaves them as they are.
+      items:
+        $ref: '#/components/schemas/BotAgentSkill'
+    BotAgentHarness:
+      type: string
+      description: >-
+        The framework an agent at an address is built on, by its id in
+        AuroBot's harness list (shared/harnesses.json). Empty means none was
+        named. Kept only for kind address.
+      enum:
+        - ''
+        - crewai
+        - llamaindex
+        - agno
+        - langgraph
+        - langgraph-ts
+        - google-adk
+        - antigravity
+        - pydantic-ai
+        - microsoft-agent-framework
+        - claude-agent-sdk
+        - openai-agents-sdk
+        - strands
+        - strands-harness
+        - ag2
+        - langroid
+        - mastra
+    CreateBotAgentRequest:
+      type: object
+      description: >-
+        A new agent. endpoint is required for kind address and refused for
+        kind aurobot.
+      additionalProperties: false
+      required: [name, description, visibility, kind]
+      properties:
+        name:
+          $ref: '#/components/schemas/BotAgentName'
+        description:
+          $ref: '#/components/schemas/BotAgentDescription'
+        visibility:
+          $ref: '#/components/schemas/BotAgentVisibility'
+        kind:
+          $ref: '#/components/schemas/BotAgentKind'
+        endpoint:
+          $ref: '#/components/schemas/BotAgentEndpoint'
+        auth:
+          $ref: '#/components/schemas/BotAgentKey'
+        harness:
+          $ref: '#/components/schemas/BotAgentHarness'
+        model:
+          $ref: '#/components/schemas/BotAgentModel'
+        skills:
+          $ref: '#/components/schemas/BotAgentSkills'
+    UpdateBotAgentRequest:
+      type: object
+      description: An agent's fields after the change. Absent optional fields stay as they are.
+      additionalProperties: false
+      required: [name, description, visibility]
+      properties:
+        name:
+          $ref: '#/components/schemas/BotAgentName'
+        description:
+          $ref: '#/components/schemas/BotAgentDescription'
+        visibility:
+          $ref: '#/components/schemas/BotAgentVisibility'
+        endpoint:
+          $ref: '#/components/schemas/BotAgentEndpoint'
+        auth:
+          $ref: '#/components/schemas/BotAgentKey'
+        model:
+          $ref: '#/components/schemas/BotAgentModel'
+        skills:
+          $ref: '#/components/schemas/BotAgentSkills'
+    BotAgentCallbackToken:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+          minLength: 1
+          description: >-
+            The agent's credential for calling AuroBot's tools back. Returned
+            this once and never again.
+    BotDelegationMode:
+      type: string
+      enum: [self, orchestrate]
+      description: >-
+        self: the Bot runs on its one agent with its apps. orchestrate: the
+        Bot answers on its own model and hands work to the agents it may use.
+    BotDelegationAgent:
+      type: object
+      description: One agent a Bot may use, as the caller sees it.
+      required: [id, name, description, kind, available]
+      properties:
+        id:
+          type: string
+          description: The agent's id.
+        name:
+          type: string
+          description: >-
+            What the agent is called. An agent private to somebody other than
+            the caller is named Private agent.
+        description:
+          type: string
+          description: What it is good at. Empty for an agent private to somebody other than the caller.
+        kind:
+          $ref: '#/components/schemas/BotAgentKind'
+        framework:
+          type: string
+          description: What runs it, by the name a person reads. Absent when AuroBot doesn't know.
+        available:
+          type: boolean
+          description: >-
+            Whether the Bot may still hand it work: false once the agent is
+            deleted, or private to somebody other than the Bot's owner.
+    BotDelegation:
+      type: object
+      description: How a Bot works, and the agents it may use, the first being its default.
+      required: [botId, mode, model, effort, instructions, agents, canManage]
+      properties:
+        botId:
+          type: string
+          description: The Bot's id.
+        mode:
+          $ref: '#/components/schemas/BotDelegationMode'
+        model:
+          type: [string, 'null']
+          description: >-
+            The model the Bot answers on when it orchestrates, or null for the
+            organization's default.
+        effort:
+          type: [string, 'null']
+          description: How hard it thinks when it orchestrates, or null for the model's own.
+        instructions:
+          type: string
+          description: >-
+            How it hands work out and answers when it orchestrates. May be
+            empty. Empty for a caller who can't change the Bot, since it can
+            name an agent private to its owner.
+        agents:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/BotDelegationAgent'
+        canManage:
+          type: boolean
+          description: Whether the caller may change it.
+    ReplaceBotDelegationRequest:
+      type: object
+      additionalProperties: false
+      required: [mode, model, effort, instructions, agentIds]
+      properties:
+        mode:
+          $ref: '#/components/schemas/BotDelegationMode'
+        model:
+          type: [string, 'null']
+          minLength: 1
+          maxLength: 500
+          pattern: \S
+          description: A model the catalogue offers, or null for the default. Trimmed.
+        effort:
+          type: [string, 'null']
+          minLength: 1
+          maxLength: 40
+          pattern: \S
+          description: An effort the model takes, or null for its own. Trimmed, and read in lower case.
+        instructions:
+          type: string
+          maxLength: 4000
+          description: How it hands work out and answers, up to 4000 characters. May be empty.
+        agentIds:
+          type: array
+          minItems: 1
+          maxItems: 20
+          uniqueItems: true
+          description: >-
+            The agents it may use, in order, the first being its default.
+            Exactly one in mode self.
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+            pattern: \S
+  responses:
+    AgentFileInvalid:
+      description: >-
+        The file has no name in x-aurobot-file-name, the name is not valid
+        URL-encoding (a bare "%" is the usual cause; encode it as %25) or was
+        sent as raw bytes that are not UTF-8, or the file is empty; or the
+        upload broke off before the end of the file while the connection
+        stayed open (chunked framing that does not parse), including while the
+        rest of an oversized upload is read for its 413: send the whole file
+        again. Nothing was stored. The detail says which.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: "empty.txt is empty. Nothing was stored."
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            badName:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: "The x-aurobot-file-name header isn't valid URL-encoding; encode the name, \"%\" as \"%25\". Nothing was stored."
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            bodyBroken:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: "The upload broke off before the end of the file. Send the whole file again. Nothing was stored."
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentNotProved:
+      description: >-
+        The Bot's callback token is missing or nobody holds it, or the run is not signed, has expired, ended more than 2 minutes ago, or is for a person who is no longer a member of the organization or is suspended in it. The answer does not say which: check the token, and take aurobotRun from the request being answered. The refusal's row on AuroBot's trail (mcp.callback_refused) records which check refused it in its cause, for whoever runs the deployment.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/agent-not-proved
+                title: "The Bot's callback token or its run could not be proved."
+                status: 401
+                detail: Not authorised.
+                code: AGENT_NOT_PROVED
+                category: auth
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentNotThisBot:
+      description: >-
+        Not allowed for this run: the callback token is not for the run's Bot;
+        the run is a check-in, which may only read what the person connected;
+        or, on upload, the Bot is not one AuroBot keeps (one deleted meanwhile,
+        say), so it could never send the file. The detail says which.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: Permission denied.
+                status: 403
+                detail: That token is not for this Bot.
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            checkInUpload:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: Permission denied.
+                status: 403
+                detail: "Uploading a file is not available during a check-in, which can only read what the person connected. Nothing was stored."
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            checkInDownload:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: Permission denied.
+                status: 403
+                detail: "Reading a conversation's files is not available during a check-in, which can only read what the person connected."
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            unknownBot:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: Permission denied.
+                status: 403
+                detail: "This Bot isn't one AuroBot keeps, so it can't hold a file to send. Nothing was stored."
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentRunConversationNotFound:
+      description: >-
+        The run is in no conversation a file could be held in, or its person
+        has left it.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/not-found
+                title: Not found.
+                status: 404
+                detail: Files can only be uploaded for a run in a conversation. Nothing was stored.
+                code: NOT_FOUND
+                category: not_found
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentFilesHeld:
+      description: >-
+        The Bot already holds 32 uploads for this person that it has not sent,
+        and the detail says how long one not sent is kept, which is the
+        install's staged-file window; or the run has uploaded 100 files, sent or
+        not; or 500 files have been uploaded for the person in the last 24
+        hours. Files sent with send_file by their contents count toward the
+        100 and the 500 too. The detail says which.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/conflict
+                title: The request conflicts with the current state.
+                status: 409
+                detail: "You hold 32 uploaded files you haven't sent. Send them with send_file; one not sent is deleted after a day. Nothing was stored."
+                code: CONFLICT
+                category: conflict
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentFileUnsupported:
+      description: >-
+        Any other file is kept, read or as a download, any other image format
+        (a Photoshop file, a JPEG XL picture) included; three kinds are refused
+        for what they are. A picture AuroBot can't show (AVIF, BMP, HEIC, HEIF,
+        ICO, JPEG 2000, SVG or TIFF); a file named as a picture AuroBot shows
+        (PNG, JPEG, GIF or WebP) or as a PDF that isn't one; and a file named
+        as a Word, Excel or PowerPoint file (.docx, .xlsx, .pptx), or with no
+        extension or one such as .bin and that Office type as its Content-Type,
+        that isn't one, or
+        that has a password or macros, or is a template or a slide show. The
+        detail says what to do.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/unsupported-media-type
+                title: Unsupported media type.
+                status: 415
+                detail: "'diagram.svg' can't be uploaded. A picture has to be PNG, JPEG, GIF or WebP. Nothing was stored."
+                code: UNSUPPORTED_MEDIA_TYPE
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentFileNotFound:
+      description: >-
+        The run is in no conversation, said as such; no file on a message of
+        the run's conversation has that id, or the run's person has left the
+        conversation, both said as no such file; or the file is there but
+        AuroBot's stored copy of it is gone or damaged (not the size the file
+        is). Retrying brings none of these back: for the last two, the detail
+        says to ask the person to attach the file again.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/not-found
+                title: Not found.
+                status: 404
+                detail: No such file in this conversation.
+                code: NOT_FOUND
+                category: not_found
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            contentsMissing:
+              value:
+                type: https://open.bot/errors/not-found
+                title: Not found.
+                status: 404
+                detail: >-
+                  That file is in the conversation, but AuroBot couldn't find
+                  its contents. Ask the person to attach it again.
+                code: NOT_FOUND
+                category: not_found
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            noConversation:
+              value:
+                type: https://open.bot/errors/not-found
+                title: Not found.
+                status: 404
+                detail: Files can only be read for a run in a conversation.
+                code: NOT_FOUND
+                category: not_found
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    AgentFileUnavailable:
+      description: >-
+        AuroBot's file store or its database did not answer, or the caller's
+        callback token could not be looked up. Try again. An upload's detail
+        says the file couldn't be stored, a download's that it couldn't be
+        read. A file whose contents are gone for good answers 404, not this.
+        It is also the answer, with Retry-After, when the caller is proved but
+        the AuroBot server running its run has missed its heartbeats, so
+        whether the run is still going can't be told just now (detail:
+        Couldn't confirm this run is still going. Try again in a moment.).
+      headers:
+        Retry-After:
+          description: >-
+            When the run couldn't be confirmed, whole seconds to wait before
+            trying again.
+          schema:
+            type: integer
+            minimum: 0
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            example:
+              value:
+                type: https://open.bot/errors/service-unavailable
+                title: A service AuroBot depends on is unavailable.
+                status: 503
+                detail: Couldn't store that file. Try again in a moment.
+                code: SERVICE_UNAVAILABLE
+                category: dependency
+                retryable: true
+                requestId: req_example
+                traceId: trace_example
+            download:
+              value:
+                type: https://open.bot/errors/service-unavailable
+                title: A service AuroBot depends on is unavailable.
+                status: 503
+                detail: Couldn't read that file. Try again in a moment.
+                code: SERVICE_UNAVAILABLE
+                category: dependency
+                retryable: true
+                requestId: req_example
+                traceId: trace_example
+    InvalidBotAgent:
+      description: >-
+        A field is missing or out of bounds, kind and endpoint don't agree,
+        the address is one this organization may not reach or did not answer
+        a real AG-UI run, the model is not one the catalogue offers, or the
+        agent runs inside AuroBot and so takes no callback token.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            description:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: Say what this agent is good at, so your Bots know what to send it.
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            unreachable:
+              value:
+                type: https://open.bot/errors/bot-agent-unreachable
+                title: Couldn't reach that agent.
+                status: 400
+                detail: Couldn't reach an agent at that address. Check the address and its key, then try again.
+                code: BOT_AGENT_UNREACHABLE
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    BotAgentForbidden:
+      description: >-
+        The caller may not manage this agent, or only an admin may make an
+        agent public.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            notYours:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: You can't manage this agent.
+                status: 403
+                detail: You can't manage this agent.
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            publicAdminOnly:
+              value:
+                type: https://open.bot/errors/permission-denied
+                title: Only an admin can share an agent with everyone.
+                status: 403
+                detail: Only an admin can share an agent with everyone. Keep it private to use it with your own Bots.
+                code: PERMISSION_DENIED
+                category: permission
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    BotAgentNotFound:
+      description: >-
+        The agent does not exist, was deleted, or is not visible to the
+        caller, or the organization is not.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            missing:
+              value:
+                type: https://open.bot/errors/bot-agent-not-found
+                title: Agent not found.
+                status: 404
+                detail: Couldn't find that agent.
+                code: BOT_AGENT_NOT_FOUND
+                category: not_found
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    BotAgentInUse:
+      description: >-
+        The agent is the only agent of a Bot, or a repeated request with the
+        same Idempotency-Key had a different body.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            onlyAgent:
+              value:
+                type: https://open.bot/errors/bot-agent-in-use
+                title: A Bot runs on this agent alone.
+                status: 409
+                detail: Quote Checker and 1 other Bot run on this agent alone. Give them another agent first, then delete this one.
+                code: BOT_AGENT_IN_USE
+                category: conflict
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+    InvalidBotDelegation:
+      description: >-
+        A field is missing or out of bounds, mode self names other than one
+        agent, an agent named is not one the caller can see, or the model or
+        effort is not one the catalogue offers.
+      headers:
+        X-Request-Id:
+          $ref: './common.yaml#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: './common.yaml#/components/schemas/Problem'
+          examples:
+            selfTakesOne:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: A Bot that works on its own runs on one agent. Turn on handing work to agents to choose more.
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+            unknownAgent:
+              value:
+                type: https://open.bot/errors/validation-error
+                title: Request validation failed.
+                status: 400
+                detail: Couldn't find one of those agents. Choose from the agents you can see.
+                code: VALIDATION_ERROR
+                category: validation
+                retryable: false
+                requestId: req_example
+                traceId: trace_example
+  examples:
+    BotAgentPageLast:
+      summary: The last page.
+      value:
+        agents:
+          - id: bag_0c51d9e3a7f24b18
+            name: AuroBot
+            description: AuroBot's own agent, with every app and component the Bot may use.
+            kind: aurobot
+            visibility: public
+            endpoint: null
+            framework: AuroBot
+            model: null
+            skills: []
+            hasAuth: false
+            hasCallbackToken: false
+            builtIn: true
+            canManage: false
+            mine: false
+            botCount: 4
+            createdAt: '2026-11-16T09:00:00Z'
+            updatedAt: '2026-11-16T09:00:00Z'
+        nextCursor: null
+    AuroBotAgent:
+      summary: AuroBot's own agent.
+      value:
+        agent:
+          id: bag_0c51d9e3a7f24b18
+          name: AuroBot
+          description: AuroBot's own agent, with every app and component the Bot may use.
+          kind: aurobot
+          visibility: public
+          endpoint: null
+          framework: AuroBot
+          model: null
+          skills: []
+          hasAuth: false
+          hasCallbackToken: false
+          builtIn: true
+          canManage: false
+          mine: false
+          botCount: 4
+          createdAt: '2026-11-16T09:00:00Z'
+          updatedAt: '2026-11-16T09:00:00Z'
+    CreatedBotAgent:
+      summary: An agent a person added at their own address.
+      value:
+        agent:
+          id: bag_4f7c1e2a9d0b4c63
+          name: Pipeline analyst
+          description: Reads the sales pipeline and forecasts the quarter.
+          kind: address
+          visibility: private
+          endpoint: https://agents.example.com/ag-ui
+          framework: LangChain
+          model: null
+          skills:
+            - name: Forecast
+              description: Forecasts the quarter from the open deals.
+              examples: [What will we close this quarter?]
+          hasAuth: true
+          hasCallbackToken: false
+          builtIn: false
+          canManage: true
+          mine: true
+          botCount: 0
+          createdAt: '2026-11-16T09:30:00Z'
+          updatedAt: '2026-11-16T09:30:00Z'
+    BotAgentCallbackTokenExample:
+      summary: A new token.
+      value:
+        token: obot_agt_7f3a9c2e5d1b4f60a8e2c9d4b1f7e3a6c0d9
+    SelfBotDelegation:
+      summary: A Bot that runs on its own agent, as every Bot did before agents were a list.
+      value:
+        botId: agent_9b1c6f0e-7f0e-4c1e-9d55-2f4a8c1b6e21
+        mode: self
+        model: null
+        effort: null
+        instructions: ''
+        agents:
+          - id: bag_0c51d9e3a7f24b18
+            name: AuroBot
+            description: AuroBot's own agent, with every app and component the Bot may use.
+            kind: aurobot
+            framework: AuroBot
+            available: true
+        canManage: true
+    OrchestratingBotDelegation:
+      summary: A Bot that hands work to two agents.
+      value:
+        botId: agent_9b1c6f0e-7f0e-4c1e-9d55-2f4a8c1b6e21
+        mode: orchestrate
+        model: null
+        effort: null
+        instructions: Hand research to Researcher and anything about the pipeline to Pipeline analyst. Answer greetings yourself.
+        agents:
+          - id: bag_4f7c1e2a9d0b4c63
+            name: Researcher
+            description: Deep research on the web and in the person's apps, with sources.
+            kind: aurobot
+            framework: AuroBot
+            available: true
+          - id: bag_9a2d7e1c3b5f4086
+            name: Pipeline analyst
+            description: Reads the sales pipeline and forecasts the quarter.
+            kind: address
+            framework: LangChain
+            available: true
+        canManage: true

@@ -1,0 +1,22 @@
+[Unit]
+Description=Stock AuroBot Agent Computer
+After=network.target
+ConditionPathExists=/etc/aurobot-computer/managed.env
+[Service]
+Type=exec
+RootDirectory=/opt/aurobot-managed-stock
+WorkingDirectory=/app
+MountAPIVFS=yes
+PrivateDevices=yes
+ProtectProc=ptraceable
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FSETID CAP_FOWNER CAP_MKNOD CAP_NET_RAW CAP_SETGID CAP_SETUID CAP_SETFCAP CAP_SETPCAP CAP_NET_BIND_SERVICE CAP_SYS_CHROOT CAP_KILL CAP_AUDIT_WRITE
+EnvironmentFile=/etc/aurobot-computer/image.env
+EnvironmentFile=/etc/aurobot-computer/managed.env
+ExecStart=/app/bin/aurobot-computer
+KillMode=mixed
+TimeoutStopSec=30s
+[Install]
+WantedBy=multi-user.target

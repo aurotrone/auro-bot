@@ -1,0 +1,6 @@
+# One sandbox user, with its own group, per folder-operation slot (host-share-agent.py's
+# SANDBOX_USERS): operations that run at once never share a uid.
+u aurobot-share-0 - "AuroBot shared folder sandbox, slot 0" /nonexistent /usr/sbin/nologin
+u aurobot-share-1 - "AuroBot shared folder sandbox, slot 1" /nonexistent /usr/sbin/nologin
+u aurobot-share-2 - "AuroBot shared folder sandbox, slot 2" /nonexistent /usr/sbin/nologin
+u aurobot-share-3 - "AuroBot shared folder sandbox, slot 3" /nonexistent /usr/sbin/nologin

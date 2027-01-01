@@ -1,0 +1,14 @@
+[Unit]
+Description=AuroBot engine firewall
+DefaultDependencies=no
+Wants=network-pre.target systemd-sysusers.service
+Before=network-pre.target aurobot-engine.service aurobot-managed-computer.service
+After=systemd-sysusers.service local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I /usr/lib/aurobot-vnext-qemu/engine-prepare.py rules
+
+[Install]
+WantedBy=multi-user.target

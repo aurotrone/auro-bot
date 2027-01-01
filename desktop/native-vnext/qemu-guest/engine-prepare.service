@@ -1,0 +1,12 @@
+[Unit]
+Description=AuroBot engine: check, unpack and bind its image, write its environment
+# A unit of its own: systemd chroots even a "+" step into RootDirectory=, so the root step runs here.
+ConditionPathExists=/dev/disk/by-id/virtio-aurobot-engcfg-v1
+Requires=aurobot-engine-rules.service
+After=aurobot-engine-rules.service systemd-sysusers.service systemd-tmpfiles-setup.service local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/lib/aurobot-vnext-qemu/engine-prepare.py prepare
+TimeoutStartSec=600
+UMask=0077

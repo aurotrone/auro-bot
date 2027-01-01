@@ -1,0 +1,55 @@
+[Unit]
+Description=AuroBot engine (the picked harness, from its image)
+ConditionPathExists=/dev/disk/by-id/virtio-aurobot-engcfg-v1
+Requires=aurobot-engine-rules.service aurobot-engine-prepare.service
+After=aurobot-engine-rules.service aurobot-engine-prepare.service systemd-sysusers.service local-fs.target
+# Earlier digests go only once this one answers its health route (aurobot-engine-settle.service).
+Wants=aurobot-engine-settle.service
+
+[Service]
+Type=exec
+User=aurobot-engine
+Group=aurobot-engine
+# aurobot-engine-prepare.service (as root, outside this root) writes it before this unit starts.
+EnvironmentFile=/run/aurobot-engine/env
+RootDirectory=/run/aurobot-engine/root
+MountAPIVFS=yes
+WorkingDirectory=/app
+ExecStart=/usr/bin/env $AUROBOT_ENGINE_COMMAND
+TimeoutStartSec=60
+Restart=on-failure
+RestartSec=2
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+# A refused call fails with EPERM, it does not kill.
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_INET AF_INET6
+UMask=0077
+MemoryMax=1536M
+MemoryHigh=1280M
+TasksMax=512
+# With @resources allowed, these are what bound the engine; one of the guest's 4 CPUs stays free.
+CPUQuota=300%
+
+[Install]
+WantedBy=multi-user.target

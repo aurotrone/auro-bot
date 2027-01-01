@@ -1,0 +1,1922 @@
+# Using AuroBot
+
+Your first time in AuroBot, then the everyday things: starting a conversation, finding a Bot or a conversation, writing to a Bot while it works, opening the canvas
+again and making it wider, signing a Bot in to a site, getting and waking your Windows computer, moving around, reporting a bug, bringing your history over, and deleting your account. What a
+Bot has, and where each part is set, is in [How AuroBot works](how-aurobot-works.md).
+
+## Your first time in AuroBot
+
+The first time you sign in, AuroBot shows how Bots can work with the services you use. On a wide window, the
+preview beside setup shows your name and avatar, organization, connections and preferences as you
+set them up. The dashes show your progress through the screens that apply to you.
+
+1. **Welcome.** See examples of work Bots can do, then press **Get started**. On AuroBot Cloud,
+   agree to the Terms of Service and Acceptable Use Policy to continue. When the terms change, you
+   see the updated agreement on its own.
+2. **Tell us about yourself.** Choose your name and, if you're setting it up, your organization's
+   name. If you were invited, you'll see the organization you're joining.
+3. **Choose your AI.** If your Bots need AI, choose a provider and connect it with an available sign-in
+   method or an API key. If you can set up a connection for the organization, choose **Just me** or
+   **Everyone at [organization name]**. After connecting, choose **Continue** or **Add more** where
+   your AuroBot supports several providers. AuroBot Cloud requires a working AI to continue. Other
+   installations may offer **Skip for now**.
+4. **Connectors.** Connect accounts for the services you want your Bots to use. Sign-in opens in a new
+   tab when possible. On AuroBot Cloud, setup offers up to ten popular connectors available here. If you
+   can add connectors to your organization, you can add a connector and sign in with one press. In an
+   organization with locked-down connectors, members can connect accounts for connectors an admin has already
+   added. You can also connect accounts later in Connectors in the sidebar.
+5. **Preferences.** Set **Ask before** to **Every change** to approve every change a Bot makes to
+   your connectors, websites and files, routine edits included. Turn on notifications to hear when a Bot finishes or needs
+   your approval. The controls AuroBot can offer are also in Settings.
+6. **AuroBot for Business.** Explore running AuroBot for your organization. Choose **Book a demo**
+   to open the calendar in place of the workspace preview. **Back** and **Not now** stay with the
+   offer, so you can return to it or go to your first task while the calendar is open. You skip
+   this offer if your company runs its own AuroBot.
+7. **Your first task.** Your Bot greets you and recaps your setup. Pick a suggestion and press
+   **Start task**, or write and send your own task. AuroBot opens the new conversation with the Bot
+   at work.
+
+When you move between setup screens with the keyboard, focus follows the new screen. On AuroBot
+Cloud, **Back** from the agreement returns focus to **Get started**. You can sign out during setup
+and resume where you left off.
+
+## Home
+
+Home is where you start a new conversation. To start one, press AuroBot's orb at the top of the
+sidebar, or press
+**New conversation** beside Conversations (in AuroBot Desktop, ⌘N on a Mac or Ctrl+N on Windows
+too, or File → New Conversation in the Mac's menu bar). In a browser, ⌘K or Ctrl+K and then
+**New conversation** does it from the keyboard. Home greets you and holds the message box.
+Write what you want and send it: your default Bot answers, and the line above the box names it.
+Your default Bot is your own General Assistant (when AuroBot runs on your own computer, the Bot you
+picked at setup), whichever Bot you talked to last. If you don't have one, it's the Bot you last
+talked to.
+
+You don't have to click the message box first. On Home and in a conversation, start typing anywhere
+outside a box, and your words go into the message box, from the first letter. Keys held with ⌘, Ctrl
+or Alt still do their own thing, and so do Tab, Enter, Space and the arrows, and anything typed in a
+dialog or a menu stays there.
+
+Once you send a message, the composer may offer notifications for when a Bot finishes or needs
+your approval. Press **Enable** to turn them on, or **Dismiss notifications** to close the offer.
+
+After you sign in again to AuroBot Mobile on an iPhone that allows its notifications, Chats may show
+**Turn notifications on again** with a switch. Tap the switch to turn them on.
+
+In the team edition, **Explore Bots** under the box shows up to four Bots shared with you. Press one
+to start a conversation with it. **All Bots** opens the Bots page, with the rest.
+
+### Choose which Bot answers
+
+Type @ to choose another Bot, or start your message with a Bot's name ("Chief of Staff,
+plan my week"), say hi to it by name ("hi Research, …"), or ask it by name ("ask Research to …"): the
+line above the box names the Bot your message goes to. A Bot only mentioned along the way ("don't
+tell Research") isn't chosen. If your message names two Bots, AuroBot asks you to pick one with @. A
+skill picked with / that your default Bot doesn't have goes to the first of your Bots that has it.
+
+### Leave a message for later
+
+A message you haven't sent waits for you on this device for 30 days, through a reload, a trip to
+another page (adding a card, say) and back. It comes back with its files and with what you picked for
+it: the Bot, the model, its effort and its AI connection, **Skip approvals**, and everybody in **To:**.
+If the model you picked is no longer offered, the box shows the default instead. Once you send it, the
+next new message starts on the defaults. Files AuroBot already stored come back whatever the size
+limit shown now, and a picture over 8 MB comes back as its file rather than a thumbnail.
+
+### Links that open a Bot with a message ready
+
+A link can open AuroBot with a message already typed in the box. Nothing is sent until you send it.
+
+- `/?ask=<words>` opens Home with the words in the box. Words that start with a Bot's name go to that
+  Bot when you send them.
+- `/?bot=chief-of-staff&ask=<words>` opens Home's box for your own Chief of Staff, whoever opens the
+  link. `?bot=` also takes a Bot's id, or `general-assistant` for your own General Assistant.
+- `/chief-of-staff?ask=<words>` opens your Chief of Staff's conversation with the words in its box.
+- `/channel/<conversation id>?ask=<words>` does the same for any conversation of yours.
+
+## Find a Bot or a conversation
+
+The Bots panel lists the Bots you pinned first, then the rest, newest first: the Bot you made last or
+talked to last is at the top, so a Bot you just made is there before you've said anything to it.
+AuroBot Mobile's Bots tab lists them the same way.
+
+The search box at the top of the Bots panel (**Search Bots**), and the one on the Bots page, find
+both. Type two characters or more: the Bots whose name matches come first, then **Conversations**,
+the conversations of yours whose own words match: what each is called, your first message in it, or
+the last thing said in it. Each conversation names its Bot and shows where the words were found.
+Press one to open it. **Show more** lists more of them.
+
+A conversation is found by its own words, not because its Bot's name matches, the way a message
+search in Slack doesn't return every message in a channel whose name matches. Searching for a Bot's
+name lists the Bot, not every conversation you had with it. Only your own conversations are
+searched. Where your AuroBot doesn't offer it yet, the Bots search finds Bots alone, and the
+Conversations panel's own search still finds your conversations.
+
+A Bot can do the same search for you. Ask it, for example, "find the conversation where we talked
+about the Acme invoice", and it shows the Bots and the conversations that match in the chat, each
+opening when you press it.
+
+## Rename, pin, delete or share a conversation
+
+A conversation's menu (its **⋯** in the sidebar, or the menu at the top of the conversation) renames,
+pins and deletes it. Only the person who started a conversation can rename it. A pinned conversation
+stays at the top of your list, for you alone. Deleting can't be undone, and a group conversation is
+deleted for everyone in it.
+
+In a group conversation, **People in this group** lists who is in it. Anyone in the group can add
+someone from the organization, who then sees everything said in it so far. The person who started
+the group can take others out, and anyone else can leave. The person who started it stays while
+others are in it.
+
+You can also ask a Bot: "list my conversations with Ledger", "call this one Q3 budget", "pin the
+Northwind invoices conversation", "delete the launch plan group", "who's in this group?", "add Ana
+to it", "take Raj out" or "leave this group". The Bot shows each change on a card before it happens,
+and nothing changes until you allow it. Deleting a conversation and adding someone to a group ask
+you every time, and a routine or another Bot's hand-off can't do either. Moving a conversation to
+another Bot is its own card ("move this conversation to Scout").
+
+## Write to a Bot while it works
+
+You don't have to wait for a Bot to finish. Type your message and send it while it works. It shows
+under the conversation as **Queued**.
+
+- A message of words alone reaches the Bot at its next step, where your AuroBot offers it, so it can
+  change course mid-task, as Claude Code and Codex do. Once the Bot reads it, it moves into the
+  conversation at that point.
+- A message with files, or one the Bot didn't read before its turn ended, is sent when the turn ends,
+  together with anything else queued.
+- **Send now** stops the Bot's turn and sends that message the moment it ends. It shows as **Up
+  next** until then. **Remove** takes it back.
+
+What you queued stays queued when you open another conversation or another Bot, or reload, and is
+sent when the turn ends.
+
+When a Bot stops to ask you before it uses a tool, see
+[Approvals, "When a Bot asks by itself"](approvals.md#when-a-bot-asks-by-itself).
+
+## When a question says "Not answered"
+
+A Bot can put a question in the conversation: something to approve, a choice, a form, or a Bot or
+skill to create. If the question ends before you answer it, its card says **Not answered**, whatever
+Bot asked:
+
+- **The conversation went on without an answer.** The Bot withdrew the question, its turn failed, or
+  someone pressed **Stop**.
+- **The Bot didn't take your answer.** You answered, and the Bot turned the answer down.
+
+If the Bot had already stopped waiting when you pressed the button, the card says it couldn't send
+your answer. Either way, send a message with what you want instead.
+
+## See what a Bot is doing
+
+While a Bot works, the line under your message says what it's doing: the step it's on, or a short
+note on what it found and what it does next. When it finishes, its steps fold into one line, such as
+**Worked through 4 steps**, with its answer below. Press the line to see each step and each note, in
+order.
+
+The notes are never part of the answer. Some models write them for you as they work, Claude among
+them, and a connected Bot can send them too. A note that isn't about the work, such as one that talks
+about what it was given instead, is left out.
+
+## See where a Bot is on a long job
+
+On a long job, one of many parts such as working through a list one by one or research across many
+sources, a Bot keeps a checklist above its work, and you watch each step tick off as it goes. Once
+the answer is in, the checklist folds away with the rest of the work. A short task (a question, or
+something done in a few steps, even across several connectors) has no checklist: the Bot just does it.
+
+## When a Bot goes round in circles
+
+A Bot sometimes gets stuck: it calls the same thing again and again and gets the same answer, or its
+steps stop turning up anything new. AuroBot watches every Bot's turn for this, whatever Bot it is,
+built in or connected.
+
+- The first time, AuroBot tells the Bot it is repeating itself, so it can finish with what it has or
+  try another way.
+- If it goes on, AuroBot stops the turn. The Bot writes its answer from what it found, with no more
+  steps, and AuroBot adds a note under it saying why it stopped.
+
+To go on, press **Continue** on the note (in the web app and AuroBot Desktop), or reply in the
+conversation to say what to try differently. Either starts a new turn. A routine or a task that nobody is watching pauses at its limit and asks you
+instead; see [When a run nobody is watching pauses](#when-a-run-nobody-is-watching-pauses).
+
+## When a Bot checks what it's about to send
+
+Before a Bot sends or saves something for people, such as an email or a draft, a message, a page, a
+document, a sheet or an invitation, AuroBot checks what it cites against what the Bot read in the
+conversation. This works the same for every Bot, built in or connected.
+
+It checks:
+
+- links and ids, such as an email thread, a meeting recording or a deal;
+- email addresses;
+- a person quoted as saying or asking something;
+- a time in a recorded call, which has to fall inside a call the Bot read and before its end;
+- an amount written against a record in a table, such as a deal's value, which has to match what the
+  connector says for that record. Totals and averages the Bot worked out are fine.
+
+A source is anything the Bot read: a connector's answer, a helper's answer, something it read back, your
+own messages and its instructions. What the Bot wrote itself, such as a file on its computer or a
+draft it saved earlier, is not a source.
+
+If something came from nothing the Bot read, or from a lookup that came back not found, that one step
+is held. Nothing is sent or saved. The step shows as held for a check, not as an error. The Bot is told
+which items, reads them back or takes them out, and carries on. If it makes the same step again with
+the same items, the step goes through, so the check never stops something you asked for.
+
+To find out where something in a draft came from, ask the Bot.
+
+## When a run nobody is watching pauses
+
+A routine, a task, a check-in or a Bot asked by another Bot runs with nobody watching. So does a
+request you made in an AuroBot app once you have closed every AuroBot app while the Bot works (the
+phone put away, the last tab closed); a minute away, or coming back before its limit, changes
+nothing. A request you made in Slack or Teams never does: you follow it in that chat. No run has a
+step limit: a run goes on for as many steps as its work takes, as long as it keeps getting somewhere.
+A run you are watching never pauses to ask about spending either: it goes on until the Bot answers or
+you press **Stop**, and only a very high safety limit ends it early, with what it found. When a routine's, a goal's or a check-in's run reaches its spending limit, AuroBot pauses it and asks
+you rather than ending it; a run nobody can answer (a task, a Bot asked by another Bot, a request
+whose apps you closed) ends there with what it found instead. Nothing is lost: the conversation keeps
+every step, and the run can carry on from where it stopped.
+
+Before it asks you, AuroBot checks whether the run was getting somewhere, and the card it puts in the
+conversation says what it found:
+
+- **Keep going?** The run was making progress. The card says in one line what it has done so far.
+- **Here's what I found.** The run has results you can use now. The card shows them.
+- **Something's wrong.** The run was going round in circles. On a computer, that includes clicking
+  away while the page or window stays as it was, whatever each click said back. The card says what
+  it kept doing.
+
+Under the heading the card says how far the run got, in steps, and whether it paused at its spending
+limit. Each card has two answers:
+
+- **Keep going** carries the run on from where it stopped, with a fresh spending allowance.
+- **Stop here** ends it. The Bot writes its answer from what it has, with no more steps.
+
+The answer the check points to is picked to start with. Choose one and press the button, which is
+named for it. Once you answer, the card folds into one line that says what you chose, and it stays that
+way when you open the conversation again.
+
+The same question reaches you wherever you would see it: the card in the conversation in the web app,
+AuroBot Desktop and AuroBot Mobile, **Needs you** at the top of Conversations, and Slack or Teams
+when the run came from there. Answer it in any of them and it shows as answered in the others. Outside the
+conversation, **Look at it** opens the conversation so you can see the steps first. AuroBot Mobile
+shows the card and what was answered; answer it in AuroBot on your computer, or in Slack or Teams.
+
+Until you answer, the run waits. It never carries on by itself. A run that goes far past its spending
+limit within one turn ends without asking. Every Bot gets this, built in or connected over AG-UI.
+
+When AuroBot ends a run at a limit, the Bot writes its answer from what it has, and AuroBot adds a
+note under it that says which limit it reached, such as "The Bot reached its limit for one run." In
+the web app, AuroBot Desktop and AuroBot Mobile the note has **Continue**, which sends the reply that
+carries the work on from where it stopped. In Slack or Teams, reply in the conversation and it carries
+on the same way.
+
+## When the model declines to answer
+
+A model's safety checks sometimes decline a message, even an ordinary one: Claude's flag some
+cybersecurity and biology work, and OpenAI's and Gemini's have filters of their own. AuroBot handles
+this the same way for every Bot, built in or connected.
+
+- AuroBot drops the part of the answer the model wrote before it declined, so it never stays in the
+  conversation and makes the next turn decline too.
+- It tries your message once more by itself. Where the model's provider recommends another model
+  for that kind of request (Anthropic does for Claude), it tries that model, and a note above the
+  answer says so: "Claude Opus 5.6 couldn't answer this, so Claude Opus 4.8 answered instead."
+- On a Bot whose model AuroBot runs, the conversation then stays on that model, as Claude Code
+  stays on it for the session, and the model picker shows it. To go back, pick a model in the
+  picker, the one that declined included. A Bot you connected runs its own model, so AuroBot tries
+  your message again on that model instead.
+- If the second try declines too, the turn ends with a notice saying why, in the provider's own
+  words where it gave any. Edit or remove your last message and try again, or start a new
+  conversation.
+
+A Bot that ends its turn with nothing at all to say is asked once to carry on. If it says nothing
+again, the turn ends with a notice that says so.
+
+## When a provider retires a model
+
+Providers shut old models down: OpenAI retired GPT-5, GPT-5 Mini, GPT-5 Nano, GPT-5 Pro, o3 and
+o3-pro on 11 December 2026. On a Bot whose model AuroBot runs, a conversation on a retired model
+moves to the model its provider names as the successor on your next message, and a note above the answer says so, naming both models as
+the model picker does: "OpenAI retired GPT-5 Mini, so GPT-6.1 Terra answered instead. This
+conversation stays on GPT-6.1 Terra until you pick another model." Pick any model in the picker to
+change it.
+
+## When part of a Bot didn't load
+
+When a Bot starts working on your message, it reads what it usually has: your instructions, your
+memory, its skills, its connectors, its computer, what it knows about you, and its other tools. If one of
+them can't be read, or takes too long, the Bot goes on without it. It doesn't stop and leave you
+with no answer, the same way Claude Code goes on without a tool server that failed to connect.
+
+A note above what the Bot says next then names the part it went without, and whether it failed or
+took too long: "The Bot went on without its skills, because they didn't load. It tries again with your
+next message, so there's nothing you need to do." The answer may know less than usual. For example,
+it may not follow your instructions or use a connector it normally would.
+
+- Nothing is lost. Your next message reads every part again, so the part usually comes back by
+  itself. To get this answer with it, send your message again.
+- A part you never set up is not a problem. A Bot with no skills, or a person with no memory yet,
+  gets no note.
+- The note's buttons open the screen that sets each part up: **Connectors** in the sidebar, **Skills**,
+  **Memory**, **Computer** in Settings, or **Settings** for your instructions and what the Bot
+  knows about you. If the same part keeps not loading, check it's set up there, or ask an admin.
+- Every Bot gets the note, built in or connected. A Bot you connected can say the same of its own
+  parts, and the note is drawn the same way.
+
+A connector can also stop answering while the Bot is working. A Bot only reaches a connector when it uses
+it, so a connector that is down shows up then: "The Bot couldn't reach Notion, so it went on without
+it. It tries again with your next message. If this keeps happening, check the connection in
+Connectors." The note sits above what the Bot says next and names each connector once. Usually the connector is down
+for a while, or its sign-in needs renewing. If it keeps happening, open **Connectors** in the sidebar
+to check its connection and reconnect it, then ask again.
+
+You can also ask any Bot what the note means.
+
+## When your AI can't answer
+
+Your Bots run on an AI connection: your own, or your organization's (Settings, under **AI
+providers**). When the provider says something only you can fix, AuroBot stops starting work on
+that connection until it works again, so you aren't left with one failed answer after another:
+
+- the account is out of credit, or over a spending limit or a daily quota;
+- the key was turned down (wrong, revoked or expired);
+- the model the connection uses, or the address it calls, doesn't exist;
+- no AI is connected at all.
+
+A message you send then is refused before any Bot starts on it, and a card under it says which of
+these it is and what to do: **Add credit** (it opens your provider's billing page), **Fix your key**,
+**Choose another model** or **Connect your AI**. When a run is what found it, the card takes the place
+of the run's own notice and shows what the provider said. On your organization's AI only an admin can
+fix it, and the card says so.
+
+Where your company runs AuroBot itself, its configuration names the AI provider, and nobody connects
+one under **AI providers**. With no key for that provider yet, the card says so and gives an admin
+**Add a model key**: in Admin, under **Vault**, add a credential of type **Model** and paste the
+provider's API key. Bots use it from the next message. Settings, under **AI providers**, says the
+same until a key is added.
+
+Once you've fixed it with your provider, press **Check again** on the card, or on the connection's own
+page in Settings, under **AI providers**. AuroBot makes one small
+call with the connection's own key and model. When it answers, the card says the connection works
+again and offers one press to go on. **Send again** sends a message that never ran. **Continue** asks
+the Bot to carry on a turn that had already done something, so nothing it did is done twice. The same
+press is there when you come back from fixing the connection in Settings. AuroBot also checks by itself about every ten minutes, so a
+connection fixed while you're away starts working again without you. Adding a new model key in the
+Vault clears it at once.
+
+A connection can have one of these problems from the start: a new key works, but its account has no
+credit. **Your AI**, in setup, then says **Your AI needs attention** and why, with **Check again** for
+once you've fixed it. You can also add another provider there.
+
+Routines on that connection wait: each run that comes due is refused before it starts, said once in
+its conversation, and never counted toward switching the routine off. They start again by themselves
+once the connection works. A passing rate limit is different: AuroBot waits it out and carries on,
+and nothing is refused.
+
+When the provider is down, busy or limiting how many requests the account can send while you're
+in the conversation, the Bot tries again by itself a few times, and the line under the turn counts
+each wait down, such as "Retrying in 12s". **Stop** ends it. If the provider still isn't answering,
+the turn stops and says why, and you can ask the Bot to carry on. A routine or other work nobody is
+watching keeps trying for a few minutes, then stops and says why.
+
+When the provider turns a turn down, whether your message, a routine or a connector event started it,
+the conversation says why under the turn. It says the same when you reload or come back later, on any
+device. **Continue** is there only when carrying on can work. When the sentence asks for a new
+conversation, **New conversation** under it opens one; when it asks for something else, such as
+another model, do that first. If AuroBot can't read the reason back, the turn says only that the Bot
+stopped before it finished.
+
+When a Bot you connected runs into a problem on its own side, the turn says so in one sentence that
+names the Bot, and you can send your message again to try again. What the Bot itself said about the
+problem is under **Details**, beneath that sentence; press it to read it.
+
+When your Claude or ChatGPT plan reaches its usage limit and the provider says when it resets, the
+turn stops and says when it will carry on: "Usage limit · continuing at 3:45 PM". At that time the
+Bot carries on by itself, even if you've closed AuroBot. Press **Stop** on that line if you don't
+want it to, or send a new message, which takes its place. It does this up to three times in a
+turn, and not for a reset more than a day away. A limit that doesn't say when it resets, or a plan
+out of credit, is yours to sort out, and the turn says so.
+
+A Bot you connected at its own address that brings its own model isn't stopped by your connection.
+If it calls its model through AuroBot, those calls are refused in the same words.
+
+## Where keys go
+
+Apps is now **Connectors**. Your accounts and permissions haven’t changed.
+
+Where you add a key, token or secret depends on what uses it. An API key a service gave you never
+goes in the Vault: you add it with its connector. A Bot never sees any of them, and none is ever typed
+into a conversation.
+
+- **An API key or token for a connector listed under Browse connectors** goes on that connector's own tile: open
+  **Plugins → Connectors**, press **Browse connectors**, find the connector, press its tile, which says **Connect**,
+  and enter its key when it asks for one.
+- **An API key or token for any other service**, such as Luma's, goes in **Add custom MCP connector**. Open
+  **Plugins → Connectors**, open **Add connector**, choose **Add custom MCP connector**, type a **Name** and the **Server
+  address** the service gives for its MCP server, and paste the key into **Key**. If the service reads its key from a header of
+  its own, such as `x-api-key`, type that header in **Key header**. In the team edition only an admin
+  can give a server a key, because every Bot in the organization would use it, so ask an admin. A
+  service with no MCP server has no place for its key in AuroBot yet.
+- **Your AI provider's key**, to run your Bots on your own account: Settings, under **AI providers**,
+  then **Use an API key**. Where your company runs AuroBot itself, an admin adds it in Admin, under
+  **Vault**, as a credential of type **Model** (see [When your AI can't answer](#when-your-ai-cant-answer)).
+- **A website login** goes in your **Vault**, when a Bot signs in to a site and you tick **Save to
+  Vault**. In the team edition the Vault holds website logins only; it is not the place for a
+  service's API key, and nothing saved there reaches a connector.
+- **A key for a script to reach AuroBot** is one you make, not one you save: Settings, under **API
+  keys**, then **Create key**.
+
+## Attach a file to a message
+
+Press **Attach a file** (the + beside the message box) and choose files, or drag them onto the
+message box or paste them. Up to 8 go with one message.
+
+- Your Bot reads pictures (PNG, JPEG, GIF, WebP), PDFs, Word, Excel and PowerPoint files in their
+  current formats (`.docx`, `.xlsx`, `.pptx`), and text files such as CSV, JSON, Markdown, HTML and
+  code. A text file under a name AuroBot doesn't know, such as a protein structure (`.pdb`), is read
+  as text.
+- Any other file, such as a zip, a binary scientific file or an older `.doc`, `.xls` or `.ppt`, is
+  attached too. Your Bot isn't shown what's inside it, only its name, kind and size, and it stays in
+  the conversation as a download. A Bot with a computer finds it there and can open it with a
+  program.
+- A picture AuroBot can't show is refused: AVIF, BMP, HEIC, HEIF, ICO, JPEG 2000, SVG or TIFF (an
+  iPhone's HEIC photo among them). A picture has to be PNG, JPEG, GIF or WebP: save it as one
+  first. Any other file some programs call an image, such as a CAD drawing (`.dwg`, `.dxf`), a
+  Photoshop file (`.psd`) or a JPEG XL picture (`.jxl`), is attached like any other file: a `.dxf`
+  saved as text is read as text, and the others are downloads.
+- A file named as a picture AuroBot shows (PNG, JPEG, GIF or WebP) or as a PDF (`.png`, `.jpg`,
+  `.pdf` and so on) that isn't one is refused, and the message says to save it again in that format.
+- A file named `.docx`, `.xlsx` or `.pptx` that AuroBot can't open is refused, and the message says
+  what to do:
+  - An older Office file, such as a `.doc` renamed, or a file with a password: save it as a `.docx`,
+    `.xlsx` or `.pptx` without a password.
+  - A file with macros, a template or a slide show: save it as a `.docx`, `.xlsx` or `.pptx`
+    without macros.
+  - A file that's too large once it's unpacked: save a smaller copy.
+  - A file of another Office kind than its name says, such as a Word document named `.xlsx`: rename
+    it to the extension the message gives.
+  - Anything else under one of these names: save it again in that format.
+- A file over the size limit is refused, and the message says the limit: 1 MB for most files where
+  AuroBot keeps files in its database (8 MB for pictures, PDFs and Office files), and 100 MB for
+  every file where it keeps them in an object store.
+- An empty file is refused: there's nothing in it to read or download.
+
+In a box that starts a new conversation, such as Home's, files upload when you send. If AuroBot
+refuses a file itself (too large for its kind or once it's unpacked, a type it won't take, contents
+it can't open), that file is left off and the rest of your message comes back. If the upload fails
+any other way (your connection, your session ending, a proxy in front of AuroBot), every file comes
+back with your words, so you can send again.
+
+A Bot can send you any of these files too, with the same exceptions; they arrive as the same card.
+
+## View or download a file in a conversation
+
+A file a Bot sends you, and a file you attach, sits in the conversation as a card with its name,
+kind and size, and two buttons: **View** (the eye) and **Download**.
+
+- **View** opens the file over the conversation: the whole screen on a phone, a large window on a
+  computer. Its name, its **Download** and **Close** are along the top. Close it with Close, Escape
+  or a click outside it.
+  - A PDF shows its pages (the first 50 of a longer one).
+  - A picture shows full size.
+  - A CSV or TSV shows as a table (its first 500 rows).
+  - A Markdown file shows formatted, and code, text, JSON or an HTML page's source shows as code.
+  - A Word, Excel or PowerPoint file, and anything else a browser can't show, says there's no
+    preview: download it to open it in another app. So does a PDF over 30 MB or a text file over
+    1 MB.
+- **Download** saves the file under its own name. On an iPhone or iPad it opens the share sheet
+  instead, where you can save it to Files, open it in another app, AirDrop it or send it.
+
+An artifact opens in the panel beside the conversation, with its own download.
+
+## Find a conversation's files and links
+
+Every conversation, with one Bot or several, has a **Files and links** button in its header (the
+files icon, beside the canvas and the Computer). It lists, newest first:
+
+- **Made in this chat**: the artifacts and files the Bots made or sent you. The newest artifact is a
+  larger card with a glimpse of it.
+- **Uploads**: the files you attached.
+- **Links**: each web address said in the conversation, by you or a Bot, once, with its site and
+  how many times it was said.
+- **Sites read**: the websites a Bot read with a web search or by opening a page, each with how many
+  of its pages it read. Open a site to see those pages. A page that didn't load (the site refused
+  it, or it wasn't there) isn't listed as read: a Bot never has a page it couldn't open to cite.
+
+On a computer the list opens in the panel beside the conversation. When an artifact or the canvas
+is already there, it drops down from the button instead. On a phone it opens as a sheet.
+
+- A file opens in the file viewer, with its **Download**.
+- An artifact opens in the panel beside the conversation, as its card does.
+- A link or a page opens in a new tab.
+- **Show in chat** (the speech bubble beside each item) takes you to where it was said in the
+  conversation, reading back through older messages if it has to, and marks it until you click,
+  type or scroll. On a phone the sheet closes first.
+
+A Bot can list them too: ask "what files have we shared here?" or "find the link you sent me
+yesterday", and it shows the same list in the chat, with the same buttons. It can look in another
+of your conversations if you name it. Every Bot gets this, the ones you connect included.
+
+The list fills in from the moment your AuroBot has it: a link said, or a site read, before that isn't
+listed. Where your AuroBot doesn't have it yet, the button isn't there.
+
+## How a Bot answers: in words, drawn, or as an artifact
+
+Every Bot, the ones you connect included, picks one of three ways to answer:
+
+- **Drawn**, when the answer has a shape. Figures to compare or follow over time come as a chart,
+  several emails or files as a table or cards, a few options as a card you pick from, a to-do list
+  as a checklist, and one meeting, person or order as its own card. A Bot draws one piece per reply,
+  with a sentence about it, and doesn't draw for a quick fact or small talk.
+- **In words**, when the answer is only words: a fact, an explanation, advice, how-to steps, code,
+  a thank-you.
+- **As an artifact**, when it's something to keep: you ask it to keep, save or share an answer,
+  you ask for a document or a website, or it writes something you'll come back to and edit.
+
+Every drawn answer has a **Make this an artifact** button under it. Press it to keep that answer as
+an artifact you can edit and share.
+
+### Turn drawings off
+
+Tell the Bot "answer in text". It answers in words for the rest of that conversation.
+
+To keep it for every conversation and every Bot, say "answer in text from now on". The Bot adds
+that to your **Standing instructions** once you approve the change on its card. You can also
+add a line such as "Answer in text, without drawings" yourself in **Settings**, under
+**Standing instructions**. Remove the line to have Bots draw again.
+
+## Pictures from the web in an answer
+
+A picture a Bot puts in a reply, an artifact or a drawn answer that comes from another website
+shows as a grey box with what it is, the site it's from, and a **Show image** button. Nothing is
+loaded from that site until you press it; then that one picture loads. A video or a recording
+from another site works the same way, with **Show video** or **Show audio**, and a diagram with
+pictures from the web has one **Show images** button under it.
+
+AuroBot Mobile does the same in a Bot's answer: a picture from another website shows as a box with
+**Show image**, and a picture inside a sentence as a small **Show image from** link. Press it and
+that one picture loads.
+
+An interface a Bot builds as a page of its own (a custom component, or one an admin published under
+Admin, **UI components**) loads no picture or video from another website at all, and has no
+**Show image** button: a button inside that page would be the Bot's, not yours. It shows the picture's
+description in its place. Pictures from AuroBot itself, and pictures written into the page, show
+as usual. See [What a page a Bot builds can load](#what-a-page-a-bot-builds-can-load). Every Bot is
+told this before it draws, so for a photo from the web it draws the picture box with **Show image**
+in the conversation instead, or a drawing of its own in the page.
+
+Asking for a picture tells the site it's on that you're looking, and a picture's address can carry
+words from your conversation. A Bot that read something written to trick it could put your
+conversation in a picture's address, so AuroBot loads nothing from another site until you choose
+to.
+
+Pictures from AuroBot itself show straight away: the files you and your Bots send, the pictures a
+Bot makes, and the pictures saved in an artifact. In an exported file, a picture from the web stays
+a grey box.
+
+### What a page a Bot builds can load
+
+A page a Bot builds can load what a page Claude builds can, and nothing else:
+
+- **Scripts and styles** from the common public libraries: cdnjs.cloudflare.com,
+  cdn.jsdelivr.net/npm, cdn.tailwindcss.com, code.jquery.com, unpkg.com and cdn.plot.ly. That's
+  where charting and drawing libraries such as Chart.js, D3 and Plotly come from.
+- **Fonts** from Google Fonts.
+- **No calls to other websites.** The page can't send or fetch anything, AuroBot's own address
+  included, so it can't pass on what's in your conversation. Its data is written into the page.
+
+A script or style from any other site doesn't load, and the page draws without it. Bots are told
+which sites these are, so they build pages that work.
+
+## Open the canvas again
+
+When a Bot draws in the canvas, the conversation's header gets a canvas button beside the
+Computer's. Press it (**Open canvas**) to bring the canvas back once its card has scrolled away,
+after a reload too.
+
+## Make the canvas wider or narrower
+
+The canvas, an artifact and the Computer open in a panel beside the conversation.
+Drag the line between the conversation and the panel to make the panel wider or narrower; both
+reflow as you drag. The conversation keeps at least 400 pixels and the panel 320.
+
+- **Double-click** the line to put the panel back at its usual width.
+- **From the keyboard**, press Tab until the line is focused, then use the left and right arrows.
+  Home and End take it as far as it goes either way.
+- The width is kept on this device for each kind of panel, after a reload too: widening the
+  Computer doesn't widen the canvas.
+
+On a window too narrow for both, the panel opens over the conversation instead, and has no line to
+drag.
+
+## Change how a deck, dashboard or document looks
+
+A Bot gives each deck, dashboard, document or page it makes a look that fits what it is about, as
+Claude does: a company's own brand colours when it is about that company or yours, and otherwise
+colours that suit the topic, calm for a finance review and bright for a children's party. One colour
+leads, quieter tints support it, and text stays easy to read on every colour. A deck gets a strong
+title slide and coloured section slides. Every Bot is told to do this, the ones you connect
+included, and downloads as PowerPoint, Word or PDF keep the look.
+
+An artifact made without a look of its own is drawn in AuroBot's default, **Ink and blue**: title
+slides in ink, section slides, buttons and highlights in blue, and charts in blue first, then amber.
+Ask for "AuroBot's own look" to get it.
+
+To change the look, ask the Bot in the conversation, in your own words: "use our brand colours, navy
+#1e3a5f", "make the title slides white", "use Georgia for the headings". Your words always win over
+the Bot's own choice. To have every artifact use your brand, say so in your **Standing instructions**.
+The Bot saves the new look as a new version of the artifact.
+
+A Bot designs a deck the way Claude does, with something to look at on every slide rather than walls
+of bullets. The title slide draws a visual in the deck's colours, and each section slide has a short
+line saying what the part covers. Between them, each slide takes the layout that fits what it says:
+
+- **Cards**, each with an icon, a short title, a line of text and a coloured tag, for points,
+  options or channels.
+- **Steps** joined by arrows, for a process, a plan or a timeline.
+- **A comparison**, with the recommended option raised above the others.
+- **Big numbers**, for the figures that matter.
+- **Rings**, for groups inside each other, and **a funnel**, for stages that narrow.
+- **Chips**, for short labels such as channels or audiences.
+
+Tables and bullet lists stay for content that really is a grid or a list. Documents, dashboards and
+pages are designed the same way, with figures, charts, callouts and diagrams where the content has
+that shape. Ask in your own words for a different layout on any slide: "make slide 4 a comparison",
+"show these as steps".
+
+If a dashboard fails to save, expand the message in the conversation. AuroBot names the field
+that needs attention. If the Bot used the wrong type, the message shows what AuroBot expected
+and what it received. Ask the Bot to fix that field and save again.
+
+## Ask a Bot to delete, copy or comment on an artifact
+
+What you do to an artifact on the **Artifacts** page and in its comments, a Bot can do for you when
+you ask, as you. Every Bot can, the ones you connect included.
+
+- **Delete it.** Only its owner can. Every version, its comments and its link go for everyone it
+  was shared with. The Bot asks you every time first, and never deletes in a routine, a goal or a
+  check-in, where nobody asked for it in a conversation.
+- **Make a copy.** A private copy that's yours, of the current version or an earlier one.
+- **Ask for access** to one you can't open or can only view, with a note for its owner. They see
+  your request when they open **Share** on it.
+- **Turn down a request** for access to one you can share. The person who asked isn't told. To say
+  yes, ask the Bot to share it with them.
+- **Comment** on the artifact, or on some of its words. The comment shows as the Bot's for you
+  ("Scout for Dana Reyes"), and everyone who can open the artifact sees it.
+- **Delete a comment** you wrote, or one a Bot wrote for you. It asks you every time first, and a
+  thread's only comment takes the thread with it.
+- **Reopen** a resolved thread you started, or any thread on an artifact you can edit.
+
+When AuroBot asks you first, as your approval settings say and as a delete always does, the card
+shows what will happen, a comment as it will appear included. Each change is in your activity,
+under your name and the Bot's.
+
+## When a Bot needs you in its browser
+
+Some pages stop a Bot until a person steps in: a security check such as Cloudflare's, a CAPTCHA, a
+passkey. The Bot can also ask you to take over itself. Either way the conversation shows a card,
+**needs you**, under the step that stopped, with the Bot's screen in it:
+
+1. Press **Take control**. The Bot's browser opens, with you in control.
+2. Do what the card asks, such as passing the check.
+3. Press **Hand back**. The Bot carries on.
+
+Press **Cancel request** if you don't want to. The Bot is told nobody took over.
+
+If a site's check keeps coming back, press **Hand back** anyway. Some sites don't let the Bot's
+browser in, whoever does the check. The Bot sees the check is still there and doesn't ask you to do
+it again. Open the page in your own browser and give the Bot what it needs from it, or ask the Bot
+to use another source. To try the check once more, ask the Bot to hand you its browser.
+
+While you're in control, paste as you would in your own browser: the page gets it as a paste, so a
+sign-in code pasted into the first of its boxes fills them all.
+
+A passkey on your own device can't be used in the Bot's browser. The site is told that no passkey was
+given, as when you cancel the passkey window in your own browser, so sign in another way if the site
+offers one, such as a password or a code.
+
+The card stays in the conversation until you answer it, on a phone too, and after you leave and come
+back. The Computer beside the conversation shows the same request: answer it in either place and
+both are cleared. Once it's answered, the card shrinks to one line that says what the Bot asked for
+and what came of it.
+
+## Sign a Bot in to a site
+
+When a Bot needs to sign in to a site, it asks you in the conversation. Type your login under
+**Enter your login**: it goes straight into the Bot's browser, and the Bot only learns whether it
+worked. Tick **Save to Vault** to keep it, and next time choose it under **Use a saved login**.
+
+### Sign in by hand
+
+Some sites sign you in with Google or your company's single sign-on. The Bot hands those to you by
+itself, and you can take any sign-in over:
+
+1. Press **Take over to sign in**, or **Open the Bot's browser** if the Bot handed it to you. The
+   Bot's browser opens, with you in control.
+2. Sign in there yourself.
+3. Press **I've signed in**. The Bot carries on.
+
+Changed your mind? Press **Back to private sign-in**. The Bot's browser goes back to the Bot, and
+you're back on the private sign-in at the step you left: your login, the verification code, or the
+approval. The Bot keeps waiting, so nothing is lost.
+
+### The sites a Bot stays signed in to
+
+A Bot's browser keeps its sign-ins for later conversations: one browser per Bot, for each person. To
+see which sites you signed a Bot in to, open the Bot's page, and on its **Settings** tab open
+**Computer**. **Signed in** lists each site and the day. **Sign out** signs the Bot out of one site,
+whenever you like. It doesn't sign the Bot out of Google or another account the site signed you in
+with. The list is there where your AuroBot gives Bots computers.
+
+You can also ask a Bot: "Which sites are you signed in to?" or "Sign Scout out of GitHub." It lists
+the sites in the conversation, and a sign-out shows you which sites go and waits for you to allow it,
+every time. A Bot never signs out on its own in a routine, a goal or a hand-off. Signing out of one
+site also signs it out of the other sites on the same domain (admin.example.com and www.example.com
+go together), and the card names each of them.
+
+## When a Bot needs you in its browser, on your phone
+
+When a page stops a Bot until a person steps in (a security check such as Cloudflare's, a CAPTCHA,
+a passkey), or the Bot asks you to take over, AuroBot Mobile shows a card in the conversation:
+**needs you**, with what the Bot needs and **Waiting on you**. Press **Take control** to open the
+Bot's computer with you in control, do what the card asks, then go back. The Bot carries on. Press
+**Cancel request** if you don't want to, and the Bot is told nobody took over. If a site's check keeps
+coming back, go back anyway: the site may not let the Bot's browser in, and the Bot doesn't ask you to
+do the same check again.
+
+The card stays until you answer it, also after you leave the conversation and come back. You can
+answer it on your computer instead: answering in one place clears it everywhere. Once it's
+answered, one line under the step says what came of it.
+
+## When a Bot's computer is off
+
+A Bot's computer starts when the Bot next uses it. Looking at it never starts it: the Computer
+beside a conversation, its **Terminal** tab and a Bot's computer on your phone show a computer that
+is off as off, and it stays off.
+
+- To start it yourself, press **Turn on** in the Computer. It shows **Starting** while it comes up,
+  then its screen.
+- Or ask your Bot to turn its computer on. It asks you first, showing the computer going from
+  **Off** to **Starting**, and its card says when it's starting, or why it couldn't start.
+- On your phone, the Bot's computer opens for you to watch. Press **Take control** to take it over,
+  which starts it if it's off. Going back hands control back to the Bot.
+- On **Teach a Bot**, your browser opens when you press **Open browser**, not when you arrive.
+
+## Restore a Bot's computer from a saved copy
+
+Where your AuroBot keeps saved copies of computers, it saves each Bot computer's files and browser
+sign-ins once a day and keeps the last 7. To go back to one, open the Bot's page, and on its
+**Settings** tab open **Computer**. Under **Saved copies**, press **Restore** beside the day, then
+**Restore it**. AuroBot saves the computer as it is now first, so you can go back again. Every Bot
+on that computer waits until it's back, in a few minutes, and so do routines.
+
+You can also ask a Bot: "What saved copies does your computer have?" or "Put Scout's computer back
+to Wednesday." It lists the copies in the conversation, and a restore shows you the day it goes back
+to and waits for you to allow it, every time. A Bot never restores a computer on its own in a
+routine, a goal or a hand-off. Only an admin, or the person whose computer it is when they own the
+Bot, can restore it.
+
+## Stop a task a Bot handed to another Bot
+
+When a Bot hands part of your work to another Bot, the task shows on the Bot's **Activity** tab
+while it runs. Press **Stop** on its row to stop it. Only your task stops: tasks the same Bots run
+for other people keep going.
+
+You can also ask a Bot: "Stop the invoice job you gave Research Helper." It names the task and the
+Bot doing it, and waits for you to allow it. In a routine or a goal nobody is watching, it asks you
+on the card instead of stopping it by itself.
+
+## Get a Windows computer
+
+A Windows computer is one person's own: their Bots work on it, and they can watch, take over and
+record on it from their **Windows computer** page. Nothing is created without someone asking for it.
+
+- **An admin creates it for you,** from **Admin**, **People**. That is how it works unless your
+  organization has turned on **People make their own Windows computer**.
+- **You create it yourself,** where your organization has turned that on. Open your **Windows
+  computer** page and press **Create my Windows computer**, or ask a Bot: "Create my Windows
+  computer." The Bot shows what it will create and waits for you to approve it. Either way the page
+  shows **Starting your Windows computer** while AuroBot creates it, which takes a few minutes.
+- **You connect one you already have** by pressing **Make a code** on the same page and giving the
+  code to AuroBot on that computer.
+
+An admin turns **People make their own Windows computer** on or off under **Admin**, **Computers**,
+**Windows computers**. Off, only admins create them; Windows computers already created stay.
+
+Where your AuroBot doesn't create Windows computers (nobody can create one there, admins included),
+connect your own with **Make a code**.
+
+## Delete the Windows VMs AuroBot left behind
+
+In the team edition, where AuroBot makes Windows computers on your Azure, or used to, an admin sees
+each VM AuroBot couldn't delete under **Admin**, **Computers**, **Left behind in Azure**, so it
+doesn't keep costing money unnoticed. Each row names the VM (press **Copy** to copy its name), who it
+was for (or **No person on record**), when it was made, when AuroBot last tried to delete it and why
+that failed. **Show more** reads the next part of the list. A part can be empty, so you may need to
+press it more than once before more rows appear. Where AuroBot can't delete a Windows computer anymore, its row under **Windows
+computers** offers **Forget**, which takes it off AuroBot's list and leaves the VM in Azure: a VM
+forgotten that way isn't listed here, so delete it in Azure yourself.
+
+Delete the VM in the Azure portal: AuroBot keeps checking and takes each one off this list once it's
+gone. Where AuroBot isn't set up to manage Windows computers on Azure anymore, nothing checks them
+again, so after you delete them in the Azure portal they stay on this list.
+
+The section shows when AuroBot has VMs it couldn't delete, or to say the list couldn't load, with
+**Try again**. When it couldn't check the list again, it keeps the rows it last read and says the
+list may be out of date, with **Try again**; **Show more** waits until a check works. If nothing was
+listed, a failed check keeps the section hidden. When **Show more** can't load, it says so under the
+rows: press **Show more** again. When AuroBot is briefly holding off, the section says so calmly and
+asks again by itself. If AuroBot's server sends the list in a loop, the section says so, with no
+**Show more** and no **Try again**, since trying again doesn't help: tell whoever runs your AuroBot.
+
+## When your Windows computer is asleep
+
+Where AuroBot made a Windows computer for you, it puts it to sleep while nobody uses it: it is
+stopped, not removed, and its computing isn't paid for while it sleeps (its disk still is). It falls
+asleep once it has been idle for the time your AuroBot sets, 30 minutes unless that was changed, and
+nobody has taken it over or is recording on it. Idle counts from the last thing done with it: a
+Bot's step, someone taking control, a recording, or its screen open in AuroBot.
+
+What you had open is usually still there when it wakes. It can also start fresh, with your files kept
+and unsaved work gone: your AuroBot may be set to shut it down instead, and Windows or the cloud
+can't always bring everything back. So save your work before you leave it.
+
+You don't have to wake it for a Bot. When a Bot's step needs it, AuroBot wakes it and the step
+waits for it, up to about 3 minutes.
+
+To wake it yourself, open it (the Computer beside a conversation with a Bot that works on it, or
+**Open your Windows computer** under the Bot's **Computer** settings) and press **Wake it**. It
+shows **Starting your Windows computer** while it wakes, and its screen once it is up. A wake
+usually takes a minute or two. One that hasn't connected after 10 minutes goes back to sleep, and
+the page says the wake failed beside **Wake it**: press it to try again.
+
+A Windows computer AuroBot is still creating shows as starting too, with "AuroBot is creating your
+Windows computer. This takes a few minutes." Creating one takes longer than a wake, up to about 30
+minutes.
+
+## When a feature isn't available
+
+Some features need something set up where AuroBot runs: Slack and Microsoft Teams, text messages, an
+address for email triggers, computers and browsers for Bots, adding connectors from the directory, and
+somewhere to keep artifacts. AuroBot tells you which of two things is in the way:
+
+- **"isn't available on this AuroBot yet".** It isn't set up where your AuroBot runs, for anybody,
+  admins included. No switch in AuroBot turns it on, so there's nobody in your organization to ask. On
+  AuroBot Cloud, AuroBot by CopilotKit decides what's offered. Where your company runs AuroBot itself,
+  whoever runs it sees **Set it up** beside it, which opens **Settings**, **Setup** where that says
+  how ([Configuration](configuration.md)).
+- **"An admin turned off ... for you".** It's set up, and an admin turned it off for you under
+  **Admin**, **Permissions**. Ask an admin to turn it on. If you're an admin, it says it's turned off
+  for you in Permissions, with **Open Permissions** to change it.
+
+A Bot's **Reaching you** says this for each of Slack, Microsoft Teams and text messages, and so do
+**Settings**, **Notifications**, a routine's email trigger, **Teach a Bot** and a connector's page.
+
+## When your free Bot runs are used up
+
+On AuroBot Cloud everyone gets a number of free Bot runs. Your count is your own, across every
+organization you're in. Once yours are used, your Bots in an organization with no card pause until
+an owner or an admin adds one. Your Bots, conversations and memory are all kept.
+
+- **If you're a member,** the bar across the top of every page names the owners and admins who can
+  add the card, with their email addresses. Press a name to write to them. The same people are listed
+  in the dialog that says your Bots are paused, and on the **Organization** page under **Who can add
+  a card**.
+- **If you're an owner or an admin,** the bar tells you how many people can't run Bots until a card
+  is added, with their names and **Add a card**. It shows even while your own runs go on. The
+  **Organization** page lists each of them, with their email address, under **Can't run Bots**.
+
+Only people in the same organization see these names. Nobody outside it does, and a member never sees
+which other members are waiting.
+
+## Add a card before you need one
+
+On AuroBot Cloud an owner or an admin can save a card at any time, so nobody's Bots stop when free
+Bot runs are used up. Where your organization can do this, the **Organization** page has a **Card**
+row:
+
+1. Open **Settings**, then **Organization**.
+2. On the **Card** row, press **Add a card**. The payment page opens, and you don't sign in again.
+3. Enter the card and your billing address, and save. You come back to the **Organization** page.
+
+With a card saved:
+
+- **You pay nothing yet.** Each person has their own free Bot runs and uses those first. The paid
+  plan starts by itself the first time somebody in the organization uses theirs up, and Bots keep
+  running.
+- **You pay for each seat, by the month.** Everyone in the organization has a seat, and so does
+  everyone you've invited who hasn't answered yet. The price of a seat depends on how many you have,
+  and the **Card** row says what yours cost now. Sales tax is worked out from your billing address,
+  and any that applies is a line of its own on the invoice.
+- **Inviting somebody adds a seat.** Before you press **Invite**, the dialog says what that seat adds
+  and what your plan will cost with it. The part of the month that is left goes on your next invoice.
+- **Removing somebody lowers your seats** from the next month.
+
+**More than 100 people?** The plan is sold for up to 100 seats. For a bigger organization, write to
+[sales@copilotkit.ai](mailto:sales@copilotkit.ai) to agree a price. If your organization already pays
+and grows past 100, nobody's Bots stop: you pay the price of 100 seats until we've agreed one.
+
+**If the card is declined** when the paid plan is to start, owners and admins are told so in the bar
+across the top of every page and on the **Organization** page. Press **Add a card** and use another
+card. The declined one isn't tried again.
+
+**If the payment page doesn't open,** you come back to AuroBot, which says what to do:
+
+- **Try again in a moment.** The payment page couldn't be reached. Press the same button again.
+- **Email [sales@copilotkit.ai](mailto:sales@copilotkit.ai).** Trying again won't help, and we have to
+  sort it out with you.
+- **Only an owner or an admin can manage the plan.** Ask one of them to add or change the card.
+
+**Change card** on the same row replaces the card. If your billing address is missing, a **Billing
+address** row asks for it. Nothing stops in the meantime.
+
+## See your invoices, or cancel your plan
+
+Where your organization's **Organization** page has a **Card** row, an owner or an admin also finds:
+
+- **Invoices.** Every invoice, the latest first, with its total and whether it's paid or was
+  refunded. Open one to see it or save a copy. A refunded one opens its receipt, which says how much
+  went back to your card.
+- **Cancel plan.** The screen says when your plan ends before you confirm. Everyone's Bots keep
+  running until then. After that, people with free Bot runs left can still use them, and everyone
+  else's Bots pause. Nothing is deleted. The month isn't refunded, and if you added people that
+  month, their seats go on one last invoice. After a failed payment, canceling gives no extra time:
+  Bots still stop on the day the warning says, unless the card is updated.
+
+Until the plan ends, the **Plan** row says the day and has **Keep plan**, which undoes it. To start
+again after it has ended, press **Add a card**.
+
+You can also ask a Bot for your invoices, or to cancel or keep the plan. It shows invoices only in
+[a conversation of your own](how-aurobot-works.md#what-a-bot-shows-only-to-you). It asks you
+before it changes anything, every time.
+
+## When a payment doesn't go through
+
+On AuroBot Cloud, Bots keep running for 14 days after a payment fails, and a warning at the top of the
+page tells everyone. It's the same on an AuroBot your company runs itself and pays for by the month.
+
+- **For the first 7 days** you can close the warning. Until you do, it stays on every page and on every
+  device. Once closed, it comes back when you next sign in, and once a day while you stay signed in.
+- **For the last 7 days** it can't be closed, and it counts down the days.
+- **After 14 days** AuroBot is read-only.
+
+Owners and admins press **Update card** in the warning. Everyone else is told to ask an admin. The warning
+goes away by itself once the payment goes through.
+
+**Before a card expires,** owners and admins see a notice with the day and **Update card**. Close it with
+its **×** and it stays closed for the rest of the day, for you only.
+
+### While AuroBot is read-only
+
+AuroBot is read-only after a failed payment that nobody put right in time. An AuroBot your company runs
+itself is read-only too after a trial that ended with no card, and once a cancelled plan's paid time has
+run out. A bar on every page says which.
+
+- **What still works:** you can sign in and out, and read, search, download and export everything. Admins
+  can still remove people and delete things. Nothing was deleted.
+- **What's off:** whatever starts a Bot. You can't send a message, run a task, a routine, a goal or a
+  check-in, start a voice call, or invite people. Press one of those and AuroBot says why and what to do.
+  Routines and check-ins don't run on their schedule either.
+- **To turn it on again,** an owner or an admin presses the button in the bar (**Add a card**, **Update
+  your card** or **Start the plan again**) and pays. AuroBot opens again by itself, usually within a
+  minute or two, on every page people have open. If it doesn't, press **Check again**.
+
+## Move around
+
+### Go back
+
+To go back to where you came from, press the back link at the top of a page. A page you opened
+from inside a conversation (a card's link, an answer's menu, a notice) has a back link named for
+that conversation, and it takes you back there. A page with a close button, such as a Bot in Bot
+admin, has that instead of a back link. In AuroBot Desktop, ⌘[ and ⌘] on a Mac, or Alt+← and Alt+→
+on Windows, go back and forward, and so do your mouse's back and forward buttons.
+
+### Keyboard shortcuts
+
+Settings → General lists every shortcut under **Keyboard shortcuts**, with
+its keys on your computer. ⌘/ on a Mac, or Ctrl+/ on Windows, opens that list from anywhere.
+
+| Shortcut | Keys |
+| --- | --- |
+| New conversation | ⌘N or Ctrl+N, and ⌘⇧O or Ctrl+Shift+O, in AuroBot Desktop. A browser keeps ⌘N and Ctrl+N for a new browser window: there, press ⌘K or Ctrl+K and choose **New conversation**. |
+| Write in the message box | Start typing anywhere on Home or in a conversation. No shortcut is a letter on its own, or Shift and a letter, so typing is never taken as one. |
+| Command palette | ⌘K or Ctrl+K. Open a page, a Bot or a conversation by typing its name. |
+| Open Settings | ⌘, or Ctrl+, in AuroBot Desktop. |
+| Go back, go forward | ⌘[ and ⌘], or Alt+← and Alt+→, in AuroBot Desktop. |
+| Show or hide the sidebar | ⌘B or Ctrl+B. |
+| Keyboard shortcuts | ⌘/ or Ctrl+/. |
+
+On a Mac, AuroBot Desktop's menu bar has them too, as other Mac apps do: **File → New
+Conversation** (⌘N) and **Close Window** (⌘W), **AuroBot → Settings…** (⌘,) and **Hide** (⌘H),
+and **Window → Minimize** (⌘M).
+
+### Switch between Settings and Admin
+
+The menu under your name lists **Settings** once, for an admin too. An
+admin sees a **Personal** and **Admin** switch at the top of the Settings and Admin sidebars, and
+reaches Admin by choosing **Settings**, then **Admin**. Personal is your own settings; Admin is the
+organization's.
+
+### Switch organization
+
+Where you belong to more than one organization, the menu under your name shows the one you're
+working in. Choose it to see the others and switch. Your own organization is **Personal**. If it has
+a name of its own, such as your company's, it shows beside it: **Personal · Acme**. That's the name
+the sign-in page and your organization's settings use for it too. An organization you're added to
+shows the next time you open this list, without signing out.
+
+### Accept an invitation
+
+When somebody invites you to an organization, **Invitations** shows in the menu under your name.
+Choose it, then press **Accept** or **Decline**. On AuroBot Cloud, Accept also works when you
+already had an account before you were invited: it checks you're signed in, adds you to the
+organization and opens it. Elsewhere you keep working where you are, and the invitation then offers
+the switch. You can also accept from the invitation's email.
+
+## Report a bug
+
+Press your picture at the bottom of the sidebar, open **Help**, and choose **Report a bug**. Under
+a Bot's answer, **Report a problem with this response** in its menu does the same, with that answer
+named. Say what went wrong and what you expected, add a screenshot if you have one, and press **Send
+report**. You go back to where you were, at that answer if you reported one, and a note says the
+report went. Press **Cancel**, or the back link above the title, to go back without sending.
+
+The report goes to AuroBot by CopilotKit and nowhere else. AuroBot adds its version and recent errors
+itself. None of your messages are sent. Whoever runs your AuroBot can turn bug reporting off
+([Configuration, "Bug reports"](configuration.md#bug-reports)); Report a bug is then not offered.
+
+You can also ask a Bot to report it for you, in the conversation where it went wrong ("report this as
+a bug"). The Bot writes what went wrong and what you expected, and a card shows you exactly what will
+be sent, and what AuroBot adds, before anything goes. It asks you every time, because the report
+leaves your organization. It goes the same way as the screen's report: to AuroBot by CopilotKit
+only, within the same ten reports an hour. A Bot can't send one from a routine or a goal, and where
+bug reporting is turned off it says so and sends nothing.
+
+### See which version you're on
+
+- **In a browser and in AuroBot Desktop,** press your picture at the bottom of the sidebar. The
+  version is beside your name, such as v1.2.17. In AuroBot Desktop it is the desktop app's own
+  version.
+- **In AuroBot Mobile,** open **Account** and scroll to the bottom. Under the AuroBot you're signed
+  in to, it says the version and the build, such as "AuroBot Mobile v1.2.17 · build 1.0.1 (42)".
+  Touch and hold it to copy it.
+
+You don't need to add it to a bug report yourself. Report a bug sends the version, whether it's the
+web app or AuroBot Desktop, and your browser and system with every report, and AuroBot adds its own
+version. In AuroBot Mobile, **Report a problem** on Account shares the version, the build and your
+phone's model and system, ready to paste into a report.
+
+### When a new version is out
+
+When your AuroBot is updated while you have it open, in a browser or in AuroBot Desktop, a bar at
+the top says "AuroBot has been updated." Press **Reload** to load the new version. AuroBot never
+reloads by itself, so you can finish what you're doing first, and a message you haven't sent is
+kept. A Bot's task keeps running through a reload, and you see it again when the page is back.
+Close the bar with its **×** and it stays closed until the next update. AuroBot checks when you
+come back to the window, and every few minutes while it's in view. While an update is still rolling
+out, the bar waits until it's done.
+
+In AuroBot Desktop, when the app itself has an update, its own bar shows instead. Its **Update and
+restart** brings the new version of both.
+
+## Set up AuroBot Desktop with no container engine
+
+These builds are not released yet: this section describes how they will work. Builds of AuroBot
+Desktop for Apple silicon Macs and for Windows x64 PCs will run AuroBot (Self-Contained) natively,
+with no container engine. On Windows they need Windows Hypervisor
+Platform turned on: if it is off, setup says so and shows how to turn it on. The installer holds
+only AuroBot Desktop. AuroBot downloads and checks the rest at the first Start. These builds get
+their license the same way as other builds: you sign in to CopilotKit and accept the evaluation
+agreement, and AuroBot gets the free 30-day license for you. They update like other builds:
+**Update and restart** brings the new version of the app. Setup goes like this:
+
+1. **Where AuroBot runs.** Choose **AuroBot (Self-Contained)**. Under **What this computer needs**,
+   these builds ask for **10 GB of free disk space for setup** on a first setup. Other builds,
+   Windows, and a Mac where this installation was already prepared ask for **20 GB of free disk
+   space**. Press **Install**. The installer does not include the Computer image. AuroBot
+   downloads it at the first Start (step 4).
+2. **Account.** AuroBot opens CopilotKit's sign-in in your browser. Approve it. If the evaluation
+   agreement shows, read it and press **Accept**. AuroBot then gets the free 30-day license
+   ("Getting your free license key…") and goes on to AI. If AuroBot is still getting
+   ready on this computer, the screen says "You’re signed in. Getting AuroBot ready on this
+   computer…" until it is. If CopilotKit does not issue the license, the screen says why: press
+   **Try again**, or **Sign in again** to start the step over. A license this computer already has
+   skips this step. When 15 days or fewer are left, Start renews the license in the background,
+   with no sign-in when CopilotKit allows it, and doesn't wait for it; if that renewal fails, AuroBot
+   tries again a day later. If a license has ended and can't be renewed at Start, Start says why:
+   check the internet connection, or open setup again to sign in or accept the agreement.
+
+   The window stays blank while AuroBot checks the license this computer has. If the check gets no
+   answer within 10 seconds, or fails, the screen shows the problem, such as "AuroBot did not hear
+   back from the local installation.". Press **Try again** to check again.
+3. **AI.** Choose an AI provider and give its key, as on any other setup.
+4. **Finishing setup.** AuroBot starts its local services ("Starting the local services…"). When it
+   says "AuroBot's local services are running.", press **Open AuroBot**. The usage-data choice is on
+   this screen too. If starting fails, the screen says why, with **Retry**, or **Back** to change
+   the AI provider.
+
+   On the first Start, AuroBot first downloads and checks its Computer image (about 2 GB). This
+   step can take several minutes. **Stop**, or quitting AuroBot, ends the download. The next Start
+   continues from where the download stopped only when the download server allows it. If it does
+   not, the next Start downloads the image again from the beginning. If Start fails because of the
+   image, the screen shows one of these problems:
+
+   - "AuroBot could not download its Computer. Check your connection and try again.": the download
+     did not finish. Check your connection, then press **Retry**.
+   - "Update Desktop for the newer Agent Computer.": the Computer image needs a newer version of
+     AuroBot Desktop. Update AuroBot Desktop, then start again.
+   - "AuroBot refused the downloaded Computer image.": the image did not pass AuroBot's checks, so
+     AuroBot does not use it. Tell your operator.
+
+Later, **Start** in the Status window starts the local services again, for example after they
+stopped on their own.
+
+If an AuroBot from before Self-Contained is on this computer, every screen that asks where AuroBot
+runs offers only AuroBot (Self-Contained). On the first screen, select **Install**: the first
+**Start** moves the earlier AuroBot here. If you were signed out of a saved Cloud or Business
+connection, select **Continue** to switch to this computer, then **Install** on the first screen.
+
+If you are signed in to a saved Cloud or Business connection, AuroBot doesn't open it. It shows
+"Your earlier AuroBot is on this computer" instead, each time it opens until the earlier AuroBot is
+brought over. Select **Bring it over** to switch to this computer, then **Install** on the first
+screen.
+
+The move adds your earlier Bots, conversations and files beside what you made since: nothing here
+is replaced. Before the move, AuroBot updates your earlier AuroBot and its data to this version.
+
+If your earlier AuroBot's license has ended, or ends within 14 days, AuroBot renews it before it
+starts the move. If CopilotKit asks for your agreement, the move's screen shows it with **Accept and
+renew**. If you were signed out, it shows **Sign in to AuroBot** first. The move then goes on by
+itself. A license that hasn't ended yet never stops the move. Without internet, the screen says that
+the license couldn't be renewed, and **Retry** tries again at once. An update of the earlier AuroBot
+that didn't finish is finished first. If the license isn't renewed, nothing is moved or deleted, and
+the screen says how your earlier AuroBot is now.
+
+While the move runs, the move's screen says "AuroBot on this computer is paused until the move is
+done. With a lot of data, this can take a while." The earlier AuroBot's window and its routines are
+off until the move ends, and so are the parts of its local Platform that work by themselves (its
+realtime gateway, its web app and Learning's worker). A message that Slack, Teams or a text sends
+to the earlier AuroBot while the move runs may not arrive. If one does arrive before the earlier
+AuroBot is removed, nothing is deleted: the move's screen offers **Retry**, and the move runs again
+with that message. If the move stops, the earlier AuroBot starts again as it was, with its window and
+routines on. The one exception is an update of the earlier AuroBot that failed and couldn't be
+undone: it then stays stopped until **Retry** has put its previous version back.
+
+The earlier AuroBot is removed only after AuroBot checks what arrived of everything you made there:
+every Bot, conversation, file, setting and saved sign-in, the skills your Bots learned, and your
+approval rules, the app actions you set to ask or blocked, and which Bots may ask each other. When
+all of it came along, AuroBot removes the earlier AuroBot and its data from this computer. When the
+check passes but some things stay behind, the screen lists them, and your earlier AuroBot is removed
+only after you confirm. For learned skills that didn't come along, that takes a box you tick. If the
+check doesn't pass, for example because it holds something this version can't move yet or someone
+else uses it, nothing is deleted. The move's screen says why in one sentence, with **Retry**. The
+move runs again from the start: what moved the first time isn't added twice.
+
+Your approval rules move, including the ones that belong to no one. Two things can't move yet: your
+own instructions to your Bots when they're newer than your settings, and team approval rules that
+aren't among your approval rules. If your earlier AuroBot holds either, it isn't removed, and the
+move's screen names what it holds. **Allow for this conversation** answers don't move, so a moved Bot
+asks again in that conversation.
+
+The learned skills that move come without the record, including recordings, of what each one was
+learned from. That record is deleted when your earlier AuroBot is removed. If a learned skill can't come
+along, your earlier AuroBot stays on this computer. The move's screen lists your own skills that
+didn't move by name, and gives only a number for any others. To remove your earlier AuroBot anyway,
+tick the box that removes it together with those skills, then choose **Remove earlier AuroBot**. This
+can't be undone. Without the tick, choose **Finish the move**: nothing of your earlier AuroBot is
+removed. Beside a skill this AuroBot didn't take, the list says why: this account can't have a shared
+space, this AuroBot already has a skill with the same name, the skill is too large or there is no
+room left for it, or this AuroBot can't read it. If a skill didn't arrive and AuroBot couldn't find
+out why, the move stops, names the skill, and offers **Retry**, and your earlier AuroBot stays. If
+AuroBot can't check that everything came along, the screen says so, there is no box, and your earlier
+AuroBot stays. The screen also lists how many things of each kind didn't move, are here
+without their latest changes, or are no longer here. Check-ins you paused stay paused. Your conversations themselves move. If parts of
+recent conversations or recordings never reached your earlier AuroBot's database, the app says so
+before it asks to remove it.
+
+If your earlier AuroBot stayed after its move into AuroBot on this computer, remove it in **Settings
+→ Computer**, under **Earlier AuroBot on this computer**. AuroBot names what didn't move again before
+it removes anything.
+
+Skill suggestions still waiting for your review, suggestions you rejected and old versions of learned
+skills don't move into AuroBot on this computer. The screen says how many of each there are, and waits
+for you to confirm before your earlier AuroBot is removed. If AuroBot can't count them, your earlier
+AuroBot isn't removed.
+
+The move works with any version of the earlier AuroBot's local Platform. It checks what is there
+before it changes anything. Skills you accepted in Platform 0.18 or later can't move yet: the move
+stops before it starts, nothing is changed, and your earlier AuroBot works as before. The move also
+stops, and says why, when it can't check your Skills, when a change to a Skill isn't saved yet, or
+when Platform holds something this version of AuroBot doesn't know. Skills that were only suggested
+don't stop it.
+
+Some things don't move into AuroBot on this computer: recordings and tests of your Bots in Platform,
+things you made directly in the local Platform, the folders of the **Org library** and your Bots'
+places in them, tasks of Bots you deleted, AuroBot's own agent on a Bot that works with other agents
+too, and the newest version of a file on a Bot's computer when the copy the move made is different.
+When there are any, the screen lists them, and your earlier AuroBot is removed only after you
+confirm. Copy what you want to keep first. To give a Bot AuroBot's own agent back after the move,
+ask any of your Bots to add it. When there are none, the move goes on by itself. Conversations made
+directly in Platform's own project for AuroBot, and extra Platform projects that hold only API keys,
+don't come along and aren't listed.
+
+If files on your Bots' computers can't be moved or checked, the move stops, nothing is deleted, and
+the screen offers **Retry**. If a Retry stops at exactly the same, you can also choose **Go on
+without them**. Everything else moves, and your routines run in this AuroBot. Your earlier AuroBot
+stays on this computer, complete and stopped, with its routines off, and AuroBot never removes it by
+itself. The screen names what didn't move. If AuroBot can't read your earlier AuroBot's database at
+all, nothing moves and everything stays where it is.
+
+File links in your Bots' files (a shortcut to another file, such as the ones a Bot's `npm install`
+or `python -m venv` makes) aren't carried. The files they point to inside a Bot's folder are moved.
+When the move is done, the screen says, for each Bot, how many links stayed behind and how many of
+them pointed outside its folder. A Bot can make them again, for example by running `npm install`
+once more. If AuroBot can't list the links, nothing is deleted, and the screen says so with
+**Retry**.
+
+Your saved passwords and sign-ins come over sealed for this AuroBot. Your text message, Slack,
+Teams and phone notification settings come too, and AuroBot starts its server again so they work at
+once. When the move is done, the screen names anything to sign in to again, any setting to set
+again, and the apps and browsers to connect again, then **Continue** goes on. If the server didn't
+start again, the screen says so with **Try again**; the move itself is done.
+
+AuroBot checks for a newer Computer image when it opens, and then every 12 to 18 minutes. It
+downloads a newer image in the background, beside the Computer that runs now. The next Start uses
+the newer image. Before the first Start has downloaded an image, these checks do nothing.
+
+## Your earlier AuroBot after a move to AuroBot Cloud
+
+When you move AuroBot on this computer to AuroBot Cloud, this version keeps the earlier AuroBot and
+doesn't remove it. Your routines run in AuroBot Cloud, and the earlier AuroBot stays stopped on this
+computer with its conversations and saved keys, and its routines off. The screen before the move
+finishes says so, and its button is **Finish the move**. When the move is done, the screen says why
+the earlier AuroBot stayed. Before you remove it, open your important files in AuroBot Cloud and
+check that each one is complete; the screen then says where to remove it. AuroBot Desktop opens
+AuroBot Cloud. To find the earlier AuroBot, go to **Settings →
+Computer**, section **Earlier AuroBot on this computer**.
+
+- **Open earlier AuroBot** opens it for a look, with its routines off. The warning beside the button
+  says what still runs while it is open: Bots there can still answer messages from connected apps
+  and carry on with tasks and follow-ups that are due. Open it only to look at or copy your files,
+  then close it. **Back to AuroBot Cloud**, closing the window, or **Quit** stops it.
+- **Remove earlier AuroBot** asks first: open your important files in AuroBot Cloud and check that
+  each one is complete, because this can't be undone. If the earlier AuroBot is older than this
+  version of AuroBot Desktop can check, it says instead that AuroBot can't tell that all your files
+  are in AuroBot Cloud, and that Remove deletes them from this computer either way. **Remove**
+  removes it from this computer. If some parts couldn't be removed, the section says so, and
+  **Remove earlier AuroBot** stays on offer. If it kept the software the earlier AuroBot ran on, or
+  storage, the section stays after AuroBot Desktop opens again: it says what was kept and why, and
+  **Remove earlier AuroBot** looks again. **Open earlier AuroBot** isn't offered there. AuroBot's
+  own machine goes only when AuroBot made it and it holds no containers, no storage with anything in
+  it, and no software AuroBot didn't download. Software is AuroBot's download only when every name
+  it has is one AuroBot downloads from; one other name, such as an image you built or loaded, keeps
+  the machine. The software AuroBot downloaded into it goes with it. Software with no name at all
+  goes with it only when AuroBot has a record of making the machine; without one, it keeps the
+  machine, because it may be something you built. The questions before **Remove** also say that
+  software with no name in AuroBot's own machine goes with it. If the software in the machine
+  can't be checked, the section says to choose **Remove** to try again, and to remove the machine
+  with Podman yourself if it keeps failing. A line about storage goes only once that storage is
+  no longer there.
+
+If there's no record of an earlier AuroBot, but AuroBot's machine is on this computer, the section
+says "A machine named aurobot is on this computer.", with no **Open earlier AuroBot**. If AuroBot
+made that machine, **Remove** looks into it and removes it, with the software AuroBot downloaded
+into it, when it holds no containers, no storage with anything in it, and no software AuroBot didn't
+download. Here, software with no name keeps the machine, and the section names it as software with
+no name. So does storage that is empty but has
+a name someone gave it or a label: only empty storage the engine named itself, with no label, goes.
+Otherwise the machine stays, and the section says that it was kept and why, with **Remove** again.
+If AuroBot can't tell that it made the machine, **Remove** keeps it and everything in it, because
+AuroBot has no record of what it holds.
+
+If AuroBot Desktop closed while the earlier AuroBot was open, it stops it the next time it opens.
+The section says "Stopping your earlier AuroBot…" while it does. If it couldn't stop it, the section
+says "Couldn't stop the earlier AuroBot." with **Try again**. The same happens if it didn't stop on
+**Back to AuroBot Cloud** or when its window closed: it stays open, and the bar says so with **Try
+again**.
+
+An earlier AuroBot older than version 1.2.23 can't keep its routines off, so it isn't opened. If it
+couldn't be updated, AuroBot says "The earlier AuroBot couldn't be updated, so it can't be opened
+with its routines off." You can still remove it. If AuroBot can't confirm that the AuroBot in that
+folder is the one that moved, it doesn't remove it, and says to contact support.
+
+### When the last check of a move gets no answer
+
+Before a move to AuroBot Cloud finishes, AuroBot Desktop stops AuroBot on this computer and checks
+with AuroBot Cloud that everything arrived. If AuroBot Cloud doesn't answer that check, or refuses
+it, the screen says that AuroBot on this computer is stopped and that nothing was removed from it. It
+shows this again when you quit and reopen AuroBot Desktop.
+
+- **Check again** (or **Finish the move**) asks AuroBot Cloud again.
+- **Use AuroBot on this computer again** gives the move up and starts AuroBot here, with your
+  routines on. What was copied to AuroBot Cloud stays there with its routines off, and AuroBot
+  Desktop never finishes that move or removes anything for it. You can move again later.
+
+If your routines may already run in AuroBot Cloud, the screen says so and offers only the check, so
+they never run in both places.
+
+### Moving to AuroBot Cloud
+
+When you move your earlier AuroBot to AuroBot Cloud, your Bots' own skills move. The skills your
+Bots learned don't move, and neither do skill suggestions waiting for your review or the record each
+skill was learned from. The move's first screen says so before anything is sent, and the screen
+before the move finishes says so again above its button:
+
+- If removing your earlier AuroBot also deletes its backend, they're deleted when your earlier
+  AuroBot is removed.
+- If its backend stays, they stay in your earlier AuroBot.
+
+If Bot Admin is off in your earlier AuroBot and it keeps files with skills that don't belong to a
+Bot, those files stay behind; the skills themselves move. Both screens say so.
+
+If parts of your recent conversations or recordings never reached your earlier AuroBot's database,
+they won't move, and removing your earlier AuroBot deletes them. The screen that asks you to remove
+it says so above its button. You can keep your earlier AuroBot for now, and copy what you need from
+it. If AuroBot can't tell whether anything is missing, the move stops before anything is sent.
+
+When the move is done, the last screen lists the apps to sign in to again, each with
+**Reconnect**. Pressing it opens that app's sign-in in AuroBot Cloud straight away, once, so you
+don't press Reconnect again there. A link to the same page, opened or pasted on its own, only
+shows the page with its **Reconnect** ready.
+
+## When your company's AuroBot license ends
+
+An AuroBot your company runs itself works under a license with an end date, a trial or a paid one.
+Only its admins are told about it. AuroBot Cloud has no license to renew, and AuroBot Desktop renews
+its own (below). Paying by the month with a card works differently:
+[When your company pays for AuroBot by the month](#when-your-company-pays-for-aurobot-by-the-month).
+
+**See when it ends.** Open **Admin settings**, then **License**. It says whether you're on a trial or
+a paid license, the day it ends and how many days are left. A bar at the top of AuroBot says the same:
+every day on a trial, and on a paid license from two weeks before the end, or from 30 days before
+where it was issued for more than 90 days. A paid license that's renewed before then never shows it.
+Close the bar with its **×** and it stays closed for the rest of the day, for you only.
+
+**On a paid license, the date is the key's, not the plan's.** A paid license works by keys, usually
+issued for 30 days at a time, so the License page says **This key ends on**. Your plan may run longer.
+
+- Where the page says **Renewal: Automatic**, the license renews by itself. There's nothing you need to
+  do: a new key arrives before this one ends.
+- Where it doesn't, put in a new key before that day, as below. **Automatic** can be missing for a while
+  after a restart, or when CopilotKit can't be reached, and it comes back by itself.
+
+**It renews by itself where AuroBot is connected.** If **Admin settings**, then **Managed updates**, says
+this AuroBot is connected to CopilotKit, a renewed license or more time on a trial arrives by itself,
+usually within the hour. The new end date shows on the License page with no restart, and there's no key
+to put in. An AuroBot that isn't connected keeps the key it has: put the new one in by hand, as below.
+
+**What happens at the end.** It depends on how your company pays:
+
+- **On the monthly plan**, an admin adds a card on the License page, and there's no key to put in while
+  AuroBot is connected. If the trial ends with no card, AuroBot is read-only: people can sign in and read
+  everything, but no Bot runs until an admin pays. Nothing is deleted. The same happens when a failed
+  payment isn't put right in time, or the plan is cancelled and its paid time runs out. See
+  [When your company pays for AuroBot by the month](#when-your-company-pays-for-aurobot-by-the-month).
+- **On any other license**, if no renewal came, AuroBot and its Bots keep working, but AuroBot won't
+  start again after its next restart until a new key is in. So put one in before then. Nothing is lost
+  if you're late. Where the License page has **Add a card**, that's how you buy. Otherwise, need more
+  time, or want to buy? Email
+  [sales@copilotkit.ai](mailto:sales@copilotkit.ai) for a new key.
+
+**Ask for more time.** Press **Ask for more time** in the bar or on the License page, add a message if
+you want to, and press **Send request**. It sends your name and email address to AuroBot by
+CopilotKit, which answers you by email. If you're given more time, a connected AuroBot picks it up by
+itself; otherwise your license stays as it is until you put in the new key. If the request can't be
+sent, AuroBot says who to write to instead.
+
+**Put in a new key.** The License page has the steps, with each command to copy:
+
+1. Get the key with `npx --yes copilotkit@latest license --print`, or from
+   [the license key page](https://github.com/aurotrone/auro-bot/releases/aurobot/license) in your browser,
+   or use the key you were sent. Once the license has ended, neither has a new key for you until you
+   have more time or a new plan. Where the License page has **Add a card**, press that first. Otherwise,
+   email [sales@copilotkit.ai](mailto:sales@copilotkit.ai).
+2. Replace `licenseToken` in `~/aurobot-secrets.yaml` with it. It takes only the key, the part after
+   `COPILOTKIT_LICENSE_TOKEN=`.
+3. Upgrade AuroBot with the same values files you installed it with, keeping the version you run now,
+   so only the key changes:
+
+   ```sh
+   helm upgrade aurobot oci://ghcr.io/copilotkit/charts/aurobot-bundle \
+     --version <the version installed now> \
+     --namespace aurobot \
+     --values ~/aurobot-values.yaml \
+     --values ~/aurobot-secrets.yaml \
+     --timeout 15m &&
+   kubectl --namespace aurobot rollout restart deployment/aurobot-intelligence-app-api
+   ```
+
+   AuroBot restarts with the new key, and nothing is lost. This also works after the old key has ended.
+   The last line restarts the backend too: until it restarts it stays on the old key, and some memory
+   goes missing once that key has ended.
+
+   - **Your backend is installed separately** (a self-hosted Platform of its own): leave out
+     the `&&` and the last line, give the backend the new key and restart it.
+   - **CopilotKit runs your upgrades:** put the new key in the Secret that holds your values instead of
+     running the upgrade. AuroBot then restarts by itself, which can take about 10 minutes. Once it
+     has, run the last line ([more](managed-upgrades.md#letting-copilotkit-run-your-upgrades)).
+
+The install guide has these steps in full:
+[When the trial is ending](https://github.com/aurotrone/auro-bot/docs/resources/enterprise-agent-guide#when-the-trial-is-ending).
+
+**Ask your Bot.** An admin can ask any Bot "when does our license run out?" or "ask for more time on
+our license". The request asks you first, with exactly what is sent. A Bot can't do either for anybody
+who isn't an admin, and says so. It does both only in
+[a conversation of your own](how-aurobot-works.md#what-a-bot-shows-only-to-you), never one other people
+read.
+
+## When your company pays for AuroBot by the month
+
+An AuroBot your company runs itself can be on a monthly plan, paid by card. **Admin settings**, then
+**License**, says **Trial** or **Monthly plan** where it is. The license then renews by itself through
+managed updates, so there's no key to put in while AuroBot is connected.
+
+**Who counts.** A person is active in a month when they start at least one Bot run that gets an answer, from an AuroBot app or a chat app such as Slack or Microsoft Teams. Each person counts once a month on each server. Signing in, runs that fail, runs started through the API, routines that run on their schedule and other work Bots start by themselves, guests and Bots don't count.
+
+**What it costs.** You pay for the people who were active in the month, plus any model fee. The billing
+page has the prices before you add a card, and this month so far and your invoices once you pay. An admin
+opens it from **Admin settings**, then **License**. **More than 100 people?** Write to
+[sales@copilotkit.ai](mailto:sales@copilotkit.ai) to agree a price. Nobody is blocked
+in the meantime.
+
+**During the trial.** Admins see a bar at the top with the day the trial ends and the days left. Press
+**Add a card** there or on the License page: the billing page opens in your browser. Adding a card
+doesn't end the trial early. The License page then says **Your card is on file** and the day you're
+charged from, and the bar goes away. **Ask for more time** is there too.
+
+**When a payment fails.** Bots keep running for 14 days, and everybody who uses AuroBot sees a warning. It
+and the License page say the day Bots stop if nothing changes. See
+[When a payment doesn't go through](#when-a-payment-doesnt-go-through).
+
+**When AuroBot is read-only.** If the trial ends with no card, a failed payment isn't put right in time, or
+the plan is cancelled and its paid time runs out, no Bot runs until an admin pays, and everything can still
+be read. See [While AuroBot is read-only](#while-aurobot-is-read-only). AuroBot asks about the payment as
+soon as the admin comes back from the billing page. If somebody paid somewhere else, press **Check again**.
+After a trial, an admin can also press **Ask for more time**.
+
+**If you cancel.** On the License page an admin presses **Open billing**, then **Cancel plan** on the
+billing page. AuroBot works to the end of the time you paid for. Until then the License page says
+the day your plan ends, with **Keep your plan**.
+
+**If AuroBot isn't connected.** The license renews through managed updates, so an AuroBot on the monthly
+plan has to be connected. While the trial runs, the button is **Open managed updates**: connect it there
+first, then add a card. Once the trial has ended, or AuroBot is read-only, the card comes first:
+
+1. Press **Add a card** (or **Update your card**, or **Start the plan again**) and pay on the billing
+   page.
+2. Come back to AuroBot. Once it has heard of the payment, Bots run again, and it takes you to **Admin
+   settings**, then **Managed updates**.
+3. Press **Connect**, then approve the code. An admin of the organization your license belongs to does this
+   once. AuroBot gets its new key by itself, with no restart.
+
+Until it's connected, admins see a bar at the top with **Connect**.
+Closing it hides it for the rest of the day, for you only. Once you're on the monthly plan, managed updates
+stay connected.
+
+If you can't connect that way, put in a new key. An older trial that has ended needs one too, and its
+License page says so. Create the key on
+[your AuroBot license page](https://github.com/aurotrone/auro-bot/releases/aurobot/license), where it's shown
+once, then follow steps 2 and 3 of **Put in a new key**, under
+[When your company's AuroBot license ends](#when-your-companys-aurobot-license-ends). After AuroBot has
+restarted, approve the code under **Managed updates**.
+
+**Ask your Bot.** An admin can ask any Bot "how long is left on our trial?" or "why does AuroBot say a
+payment failed?". It answers about your license only in
+[a conversation of your own](how-aurobot-works.md#what-a-bot-shows-only-to-you). A Bot can't
+pay, or add or change a card: it tells you where to do it yourself.
+
+## When AuroBot Desktop's license can't renew
+
+AuroBot Desktop, running on your computer, uses a free license that lasts 30 days. Two weeks before
+it ends, a bar at the top says when, with **Renew**. The setup window renews it too, once it has
+ended. Renewing may ask you to sign in again, or to accept the license agreement again.
+
+The license belongs to the organization you signed in to when you set AuroBot up. Renewing needs
+the sign-in to that same organization. If you've since signed in to another organization on this
+computer (in a terminal, for example), AuroBot says which organization the license belongs to and
+which one you're signed in to now. To renew it:
+
+1. Press **Switch organization**. It opens the CopilotKit dashboard in your browser, where you
+   choose the license's organization. The sign-in approves into whichever organization your browser
+   has open, so this comes first.
+2. Press **Sign in to** the license's organization. AuroBot asks first, because this signs AuroBot
+   on this computer out of the organization you're in now. Press **Sign out and continue**, or
+   **Cancel** to leave everything as it is.
+3. Approve the sign-in in your browser. AuroBot renews the license.
+
+If the sign-in still lands in the other organization, AuroBot says you're still signed in to it,
+with the same steps. Your browser had the other organization open: switch it, then sign in again.
+
+Whenever a button in the setup window ends where it started (Retry, a sign-in, Accept and renew),
+the window says that it didn't change anything, and how many times in a row. If it keeps happening,
+press **Get setup help** and include the logs from **Copy logs**. If something in the window fails
+with nothing on screen to say so, a line at the bottom says it didn't work, with **Close**.
+
+If the license can't be renewed even with the right sign-in, AuroBot says so and doesn't offer to
+try again, because trying again would get the same answer. In the setup window, press **Get setup
+help** and include the logs from **Copy logs**. In AuroBot's own window, use **Report a bug** in
+**Help** ([Report a bug](#report-a-bug)).
+
+## Save code changes to GitHub
+
+Any Bot can work on code in a GitHub repository and save what it changed, through your GitHub
+connection. Connect GitHub under **Connectors** first; a private repository works if your GitHub account
+can open it. Ask in a conversation, for example "Rebase pull request 214 onto main and point it at
+main". The Bot can:
+
+- **Get a repository or a pull request onto its computer**: a branch, or a pull request with its
+  own commits, as a real git checkout, with the other branches you name beside it (`origin/main`),
+  so it can rebase onto them.
+- **Edit, commit and rebase there**, with git, as it would on any checkout.
+- **Save its commits to a branch on GitHub**, a new branch or one that is already there.
+- **Replace a branch after a rebase.** When the branch on GitHub has commits the Bot's history
+  doesn't, saving overwrites them. The Bot has to ask for this, and the card says how many commits
+  leave the branch and lists them before you answer.
+- **Open a pull request** for the branch, or **change an existing pull request's target branch**,
+  in the same save.
+
+Every save asks you first, on a card that shows the repository, the branch, each commit, the pull
+request change and every file with its lines added and removed. If the branch moved on GitHub after
+you said yes, nothing is saved, and the card says so. Getting code onto the
+Bot's computer is a read and doesn't ask.
+
+The Bot's computer never holds a GitHub sign-in. AuroBot reads the commits from the computer and
+writes them to GitHub as you, the same way GitHub's own tools do. So a Bot never asks you to sign
+it in to GitHub, or to push from a terminal yourself.
+
+It can't yet save to GitLab or Bitbucket.
+
+## Bring your history from another assistant
+
+Settings → Import brings your conversations, projects and memory over from ChatGPT, Claude or Grok.
+Choose the assistant under **Import from**, follow its steps to ask it for your export, and add the
+zip file as it came. In the team edition, an admin can bring everyone's Claude Enterprise or ChatGPT
+Enterprise history in, and keep it up to date every hour, under Admin → Enterprise history. Each
+person sees only their own.
+
+Once a source is connected, an admin can also ask their Bot to sync it now, pause or resume the
+hourly sync, or disconnect it. Each change waits for the admin to approve it on a card, and only
+happens when an admin asked for it in a conversation, never from a routine or a hand-off.
+Disconnecting stops the sync and deletes the key; the conversations already brought in stay with
+their people. Connecting a source, or giving it a new key, is done on the screen, because the key
+never goes through a conversation.
+
+After an import, AuroBot reminds you every 30 days to import a fresh export. To stop it, turn off
+**Remind me to import again** under **Reminder** on Settings → Import, or ask your Bot to stop
+reminding you.
+
+AuroBot Desktop can also keep Claude Code, Codex and Cursor in step with AuroBot, under Settings →
+Computer → Coding agents. The first time you turn one on, the app itself asks, in a window of its
+own that names the server. Choose **Send**, and that server gets your conversations of the last 30
+days from all the ones you turn on, with their instructions, memory, skills and app settings, and
+what is new every hour. Keys or passwords shown in those conversations go along, so say yes only
+for a server you trust with them. Closing the question is a no.
+
+Your yes counts for that server only. Connected to another one, or to the same one at another
+address, the app sends nothing until you say yes there too. After a no, AuroBot's page can't ask
+again: choose **Sync Coding Agents…** in the app's menu when you change your mind. To stop, turn
+the coding agent off in Settings, or choose **Stop Syncing Coding Agents** in the menu. What was
+already sent stays in AuroBot.
+
+In the team edition you can also bring over what another assistant knows about you. Open **Memory**
+and press **Bring memory from another assistant**: copy the prompt, paste it into a new chat in
+ChatGPT, Claude, Gemini or Grok, paste its whole answer back, and press **Add to memory**. Or ask
+your Bot to bring your memory over: it gives you the prompt to copy, takes the answer you paste,
+and shows you every memory it would add before you approve it. Adding the same answer again adds
+nothing twice.
+
+## See how many tokens your Bots used
+
+Settings → Usage shows the tokens your Bots used for you: the totals, a bar for each day, week or
+month, and which Bots and models used them, over the last 7, 30 or 90 days or 12 months. Days are
+UTC. **Export CSV** downloads the same days as a file. In the team edition an admin sees everyone's
+under Admin → Usage, by person, team, Bot or model.
+
+Under Input tokens, **cache reads** is the share of the input read from the provider's prompt
+cache, the cheap and fast part. Where the provider reports it, **cache writes** is the share written
+to the cache: those tokens are billed above the normal input price and pay off only when a later
+call reads them. A high share of cache reads means caching is working.
+
+You can also ask your Bot, for example "How many tokens have I used this month?" or, as an admin,
+"How many tokens did each team use last month?". It shows the same numbers as the Usage page, as a
+card in the conversation with its own Export CSV. Only an admin's Bot can read the organization's
+usage, and a Bot shows usage only in a conversation of your own, never one other people read.
+
+## Give every Bot in the organization the same instructions
+
+In the team edition an admin can write instructions every Bot in the organization follows, in every
+conversation: a house style, a sign-off, what never to say. Open Admin → **Instructions for every
+Bot**, write them (up to 3,000 characters) and press **Save**. Leave the box empty and save to
+remove them.
+
+They come before each Bot's role and each person's own **Standing instructions**, and win where they
+disagree. They never let a Bot do more than your permissions and approvals allow. Everyone in the
+organization sees them under their own Standing instructions, in Settings → General.
+
+You can also ask your Bot, for example "Tell every Bot to sign off with 'Regards, Acme'". It shows
+the change on an approval card before it saves it. Only an admin's Bot can change them; anybody's
+Bot can say what they are. [How the layers fit together](coworkers.md#instructions-for-every-bot).
+
+## Look after your organization's Bots (Bot admin)
+
+Where your organization has Bot admin (it is being tried out with a few organizations first), **Bot
+admin** in the sidebar lists every Bot you look after: as an admin, every Bot in the organization;
+otherwise, the Bots you can change. Over the last 30 days, it shows how many Bots there are and how
+many are active, how many conversations they ran in against the 30 days before, and how many people
+used them. An admin sees the organization's **Usage** instead, with its estimated spend (see "See how
+a Bot is used, in Bot Admin" below), and a **Spend** column in the list. Under the figures,
+**Requests** lists the connectors people asked for on the Bots you look after, to approve or decline. Each
+Bot's row shows who it is shared with (its owner first on blue, then teams and people; hold the
+pointer over one for their name), its conversations, and whether it is **Active** (used in the last
+30 days), **New** (made in the last 30 days and not used yet) or **Quiet**. Somebody else's private
+Bot is listed for an admin but doesn't open.
+
+### Bot admin's sidebar and folders
+
+Beside the list, Bot admin's sidebar has **Home**, then the **Org library** (the Bots admins curate
+for everyone), your own **My bots** (private until you share one) and **Shared with me**. Folders
+only organize: a folder never shares a Bot or changes who can use it. **+** on a section or a folder
+offers **New bot here** and **New folder here**. **New bot here** makes an Untitled bot, private to
+you, and opens its **Sharing** tab, so you choose who can use it. Putting it in a folder, the Org
+library included, shares it with nobody. See "Organizing Bots in folders" in
+[Coworkers](coworkers.md#organizing-bots-in-folders).
+
+### A Bot in Bot admin
+
+Press a Bot to open it. It opens for whoever sets the Bot up: its owner, its Bot admins and the
+organization's admins. Anybody else it is shared with opens the Bot's own page instead. A Bot has six
+tabs, each with its own address, so you can link to it. **Open chat** starts a conversation with the
+Bot, and the close button goes back to Bot admin. The close button is its only way out, so a Bot
+opened from a conversation has no back link to it as well. Wherever a Bot admin screen or card names
+you, it says "you": "Set up by you", "Result for you", "Morgan Reyes (you)" in a list.
+
+- **Overview**: its instructions, then a row for each thing set on it, saying what it is and its
+  current answer, and opening the tab or page that changes it:
+  - **Model**: its default model, for every new conversation and routine, and the models people may
+    switch to in a conversation.
+  - **Skills**: what it knows how to do, as a count ("No skills", "1 skill", "3 skills"). Opens
+    **Instructions & skills**.
+  - **Routines & triggers**: the work it starts by itself ("2 routines · 1 trigger", or "No
+    routines or triggers"). Opens **Routines & triggers**.
+  - **Connectors**: the connectors it can use ("No connectors", "3 connectors"), and when it asks first. Opens
+    **Connectors**.
+  - **Private computer**: "One per person, only for this Bot", **On** or **Off**: each person gets a
+    computer of their own that only this Bot uses. Opens **Connectors**, where it is switched.
+  - **Sharing**: who can use it. Opens **Sharing**.
+  - **Spend this month**: what it has spent against its monthly limit, with a bar that turns amber
+    past 85% of the limit, and red at it. See "Set a Bot's monthly spend limit, in Bot Admin" below.
+  - **Audit log and traces**: "Kept 1 year". Only your organization's admins see this row. See
+    "See a Bot's audit log and traces, in Bot Admin" below.
+
+  Under them, what the Bot's own Overview has for you: what it needs from you, **For you** and
+  **Manage**.
+- **Instructions & skills**: its INSTRUCTIONS.md and its skills, as files in a tree beside the open
+  one, and what it learned, in **learned/**. See "Instructions & skills" in
+  [How AuroBot works](how-aurobot-works.md).
+- **Routines & triggers**: everything that runs the Bot on its own, whoever set it up. See "A Bot's
+  routines and triggers, in Bot Admin" in [Routines](routines.md).
+- **Connectors**: its connectors, each action's level (Allowed, Ask first or Off), and the connectors people
+  asked for. See "A Bot's connectors (Bot admin)" in [Approvals](approvals.md).
+- **Sharing**: who can use it, as a User or a Bot admin, its owner, and its shared conversations and
+  learning. See "Roles on a Bot (Bot Admin)" in [Coworkers](coworkers.md).
+- **Activity**: how the Bot is used, for its owner, its Bot admins and your organization's admins,
+  and, for your organization's admins alone, its audit log and traces. See the next sections.
+
+With Bot admin, a link to one of a Bot's own pages (its Overview, Settings, Skills, Routines,
+Proactivity, Connectors, Approvals, Sharing or Activity) opens the matching tab in Bot admin, if you set
+that Bot up. Anybody else it is shared with keeps the Bot's own page, as everyone does where Bot admin
+isn't offered.
+
+Your Bot can explain and do each of these jobs for you: ask it how, or ask it to (for example "Make a
+Sales folder in the Org library" or "Pause Maya's Monday routine on Deal Desk"). Anything it changes
+shows on a card first.
+
+## See how a Bot is used, in Bot Admin
+
+Where Bot Admin is on, a Bot's page has an **Activity** tab. It shows how the Bot was used over the
+last 7, 30 or 90 days (30 at first; change it with the **Showing** menu), each number beside the same
+number of days before ("+18% vs the 30 days before"):
+
+- **Conversations**: the conversations the Bot ran in.
+- **People using it**: the people it ran for, and how many may use it ("of 62 with access").
+- **Runs**: each time it worked, and how many of them failed ("3 failed").
+- **Routine and trigger runs**: the runs its routines, proactive checks and goals started, and the
+  events that reached it but didn't meet their condition ("4 skipped by their condition").
+- **Estimated spend**: what its runs cost at each model's list price, and the model most of it went
+  to ("Mostly Claude Sonnet 5.5"). It is an estimate: what a provider bills can differ, and a model
+  with no known price adds nothing to it. If your company
+  [pays for AuroBot by the month](#when-your-company-pays-for-aurobot-by-the-month), AuroBot's own
+  bill uses Claude Opus list prices where a model has no known price.
+
+Under them, a bar for each day's conversations, and **Most active**: the five people who had the
+most conversations with it. Days are UTC. Bot Admin home shows the same for every Bot together over
+the last 30 days: how many Bots there are and how many ran, their conversations and estimated spend,
+and the people using any Bot out of everyone in the organization ("of 62 in the workspace").
+
+The Activity tab and Bot Admin home show counts and names only. A Bot admin never sees what anybody
+wrote or what the Bot answered: not a message, not a conversation's title, not a file. An
+organization admin sees every Bot's Activity and Bot Admin home; a Bot's owner and its Bot admins
+see that Bot's Activity (see "Roles on a Bot (Bot Admin)" in [Coworkers](coworkers.md)). Anybody
+else isn't shown the tab, and its address opens the Bot's Overview.
+
+You can also ask your Bot, for example "How is the Deal Desk Bot used this week?" or, as an admin,
+"How are our Bots used this month?". It answers with the same numbers as a card in the conversation,
+with a link to the screen. It changes nothing, and it shows usage only in a conversation of your
+own, never one other people read.
+
+## Set a Bot's monthly spend limit, in Bot Admin
+
+Where Bot Admin is on, a Bot's **Overview** shows **Spend this month**: what the Bot has spent since
+the first of the month, against its monthly limit ("$44.20 of $50.00"), with a bar. The bar turns
+amber past 85% of the limit, and red at the limit. Spend is estimated the same way as on the Activity
+tab, at each model's list price. Months are calendar months in UTC, and the spend counts from nothing
+again at 00:00 UTC on the first.
+
+At the limit, the Bot starts nothing new until the first of next month, or until an admin raises the
+limit: no new conversation or message, and none of its routines, proactive checks, goals or triggers.
+A person who writes to it is told why and when it can start again. A reply already running finishes,
+so a month can end a little over the limit.
+
+Only your organization's admins set, change or remove a limit:
+
+1. Open Bot Admin and choose the Bot.
+2. On its **Overview**, open **Spend this month**.
+3. Type the most it may spend in a month, in US dollars (at least $1), and press **Save**. To take
+   the limit away, press **Remove limit**.
+
+The Bot's owner and its Bot admins see the limit and the spend, and can't change them. Every change is
+on the audit trail, with the limit before and after. When you move or duplicate a Bot, its limit goes
+with it.
+
+You can also ask your Bot, for example "How much has Deal Desk spent this month?". As an admin you
+can ask it to set or raise a limit ("Raise Deal Desk's limit to $150"); it asks you first on an
+approval card every time, showing the limit before and after. Somebody who isn't an admin is told at
+once that only admins can change it, and is never shown a card. A Bot shows, sets or removes a limit
+only in [a conversation of your own](how-aurobot-works.md#what-a-bot-shows-only-to-you), never one
+other people read.
+
+## See a Bot's audit log and traces, in Bot Admin
+
+Where Bot Admin is on, an organization admin sees an **Audit log** at the bottom of a Bot's
+**Activity** tab, marked "Only visible to super admins". Nobody else sees it: not the Bot's owner,
+not its Bot admins. It lists, newest first, the five latest entries, then **Show all**:
+
+- **Conversations**: who talked to the Bot and when ("Omar Haddad started a conversation", "Ada
+  Lovelace replied in Maya Chen's conversation", or a routine's name when a routine started it).
+- **Changes**: what changed on the Bot and who changed it ("Maya Chen changed RevOps from User to Bot
+  admin"), and each export of a trace or of the compliance file.
+
+**All**, **Conversations** and **Changes** above the list keep it to one kind. Conversations are kept
+for the last 90 days, changes for 365.
+
+**View trace** beside a conversation opens that run step by step: who started it, how long it took,
+its tokens and estimated cost, then each step on a timeline (the message, each model call with its
+tokens and time to first token, each tool call, skill and code run, and the reply). Open a step to
+see its **Input** and **Output**: the model, tokens and timings, with "hidden" wherever there was
+content. **Export** on a trace downloads it as **JSON**, as **OpenTelemetry** (marked experimental,
+because the standard for AI traces is still a draft), or as a **Readable transcript**.
+
+**Export** above the Audit log downloads the Bot's **Compliance file**: its audit entries, its runs,
+what it learned from each person (their personal memories it formed), and what the Bot itself
+learned: the skills in its `learned/` folder as they reach it now, and every skill somebody edited or
+forgot there, with who and when. It is for a legal or compliance request. Each download is itself an entry in the Audit log and in the organization's audit trail.
+
+The Audit log and traces never show what anybody wrote or what the Bot answered, and there is no way
+to open somebody else's conversation from them.
+
+You can also ask your Bot, as an admin, for example "Who has been using Deal Desk, and what
+changed?" or "Why was Omar's last run slow?". It answers with the same entries or the same trace as a
+card in the conversation. It changes nothing, and it answers only in a conversation of your own,
+never one other people read. To download a trace or the compliance file, use **Export** on the
+screen.
+
+## Change the agents your Bots work with
+
+A Bot runs on an agent, and can hand work to others: AuroBot's own, or one that runs at its own
+address. Ask any of your Bots, for example "Which agents can my Bots hand work to?", "Rename my
+research agent to Research desk", "Let Scout hand research to the research desk" or "Remove the agent
+I added last week". The Bot shows the change on a card, before and after.
+
+- Choosing which agents a Bot works with, sharing an agent with everyone's Bots and removing an agent
+  ask you every time, and never happen in a routine or anything else you didn't start by asking.
+- Any other change to an agent, such as a new name, follows your approval settings, like any other
+  change a Bot makes for you.
+- You can change or remove an agent you added; an admin can also change or remove one shared with
+  everyone. Only an admin can share an agent with everyone.
+- An agent a Bot runs on alone stays until that Bot works with another one.
+- Adding an agent, and anything to do with its key, is never done in a conversation: a Bot never asks
+  you for a key. Nor does it give a new address to an agent behind a key, since the address is
+  checked with the key.
+
+## Let support into your organization
+
+Where your organization has Bot admin, an admin can let AuroBot by CopilotKit support into it for a
+set time, to help set up Bots. Open Admin → **Support access**, choose **4 hours**, **24 hours** or
+**7 days**, and press **Turn on**. Support access turns off by itself when that time is up, and
+**Turn off** ends it at once, along with any support session under way.
+
+While it's on, support can set up Bots, their models and who can use them. Support can never read
+conversations, credentials or traces, nor turn support access on or off. Everything support does is
+on the audit trail, under Admin → Activity, marked as support, and so is each time support access is
+turned on or off.
+
+Support access lists each time it was on: who turned it on, for how long, how it ended, and which
+support staff came in under it and when.
+
+You can also ask your Bot, for example "Is support access on?", "Turn on support access for 4 hours"
+or "Turn off support access". It shows a card in the conversation, before and after. Turning it on
+asks you on the approval card every time, and never happens in a routine; turning it off and reading
+it don't ask. Only an admin's Bot can do either.
+
+Support staff in a session see a bar across the top of every screen with your organization's name,
+their own and when the session ends, with **Exit**. When the session ends (they exit, you turn it
+off, or its time runs out), their browser shows that the support session has ended.
+
+## Where you're signed in
+
+Settings → **Where you're signed in**, in the team edition, lists every browser and device signed in
+to your account: the one you're on first, marked **This device**, then the others with when each was
+last active.
+
+- To sign one out, press **Sign out** beside it, then **Sign out** again in the dialog. It's signed
+  out right away, and whoever uses it has to sign in again.
+- To sign out of all of them but this one, press **Sign out of all other devices** under the list.
+- To sign out of the device you're on, use **Sign out** in the menu under your picture.
+
+A Bot can tell you how, but never signs a device out for you: signing out cuts off a sign-in, so you
+do it on the screen. In AuroBot Desktop connected to an AuroBot elsewhere, the page opens it in your
+browser.
+
+Your recent conversations, the 20 at the top of your list and any you opened in the last week, are
+kept on the device you're on, so one opens at once, even after a reload or a restart of AuroBot
+Desktop, and then updates to what's on the server. Older ones load from the server. Signing out of a
+device removes what it kept, and a deleted conversation never opens from it.
+
+AuroBot keeps no password of its own. To change your password, change it on the account you use to
+get into AuroBot, or ask whoever runs your company's accounts. A website login you saved for your
+Bots is another thing: it's in your Vault.
+
+### On your phone
+
+AuroBot Mobile, from the App Store or Google Play, signs in to AuroBot Cloud. If your company runs its
+own AuroBot, sign in to that one from the same app:
+
+1. On the sign-in screen, press **Use your company's AuroBot**.
+2. Enter the web address you open AuroBot at in a browser, such as `https://aurobot.example.com`, and
+   press **Connect**. AuroBot Mobile checks it and says what's wrong if it can't use it.
+3. Back on the sign-in screen, which now shows that address, press **Sign in** and sign in as you do in
+   a browser.
+
+The phone remembers the address. To change it, or to go back to AuroBot Cloud, sign out, then press **Use
+a different AuroBot**. The phone uses one AuroBot at a time, and nothing from one is kept for another.
+
+If it says AuroBot Mobile isn't available on that AuroBot yet, whoever runs it has to
+[turn it on](configuration.md#aurobot-mobile-with-your-own-aurobot). The address has to start with
+`https://` and be one your phone can reach, so if you need a VPN to open AuroBot in a browser, turn it on
+on your phone too.
+
+AuroBot Mobile keeps no conversations on the phone. It covers the screen while you're in another app, so
+the list of open apps shows no conversation, and when you come back it checks that the phone is still
+signed in before it shows anything. Without a connection it says **Can't reach AuroBot**: press **Try
+again** once you're back online. On a phone that was signed out, opening the app also removes its
+notifications.
+
+## Suspend a member, or sign them out of their devices
+
+Admins do both under **Admin**, **People**, on the person's row.
+
+- **Suspend** pauses someone's access to the organization at once: in the browser, on the phone, in
+  AuroBot Desktop and the command line, and with their API keys. Their runs stop and nothing
+  scheduled runs for them. Nothing of theirs is deleted: their role, teams, connected accounts, Bots,
+  conversations and files stay. Signing in again, or your company's directory, doesn't bring them
+  back. They see that their access is paused, and to ask an admin.
+- **Reactivate**, on the same row, gives it all back. Their scheduled work runs again.
+- **Sign out** ends their browsers, phone app, AuroBot Desktop and command line on their next
+  request. They can sign in again, with no password where the browser is still signed in to the
+  account they sign in with. Their API keys keep working. Someone who is in another organization too
+  is still signed in there, and can open this one from there. To keep them out, or whoever has their
+  lost laptop, suspend them.
+
+You can't suspend yourself or somebody named in `INITIAL_ADMIN_EMAILS`, and only an owner can suspend
+an owner. Someone who is in other organizations keeps their access to those. To take someone out for good, use **Remove**, which also disconnects the accounts they
+connected.
+
+## Delete your account
+
+Settings → General → **Delete account**, at the bottom, in the team edition. It deletes your account
+and everything that's only yours, right away, and you can't undo it.
+
+1. If it lists organizations, sort those out first. One you are the only owner of: **Open its
+   settings**, and make someone else an owner or delete it. One with other owners: **Leave
+   organization**.
+2. Press **Delete account**. The dialog says what is deleted and what is kept, without your name:
+   messages you sent in conversations others are in, Bots others use (they pass to the
+   organization's owner), and security log entries, for 180 days.
+3. Type your email address, and type `delete my account`.
+4. Press **Delete account**. AuroBot says your account is deleted, and **Done** signs you out.
+
+If you signed in a while ago, it asks you to **Sign in again** first, and brings you back to the
+dialog.

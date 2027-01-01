@@ -1,0 +1,110 @@
+import { useCopilotKit, useFrontendTool } from "@copilotkit/react-core/v2";
+import { runPausedAnswer, runPausedArgsOf } from "@aurobot/shared/run-paused";
+import { useCallback, useState } from "react";
+import {
+  RunPausedArriving,
+  RunPausedCard,
+} from "@/components/decisions/run-paused-card";
+import type { ToolCallContext } from "@/lib/copilot/active-bot";
+import {
+  type RespondToCall,
+  useForgetRenderOnUnmount,
+  usePersonWaits,
+} from "@/lib/copilot/person-waits";
+import {
+  PAUSE_VERDICTS,
+  type PauseChoice,
+  type PauseVerdict,
+  RUN_PAUSED_TOOL,
+  RunPausedSchema,
+  readPauseChoice,
+} from "@/lib/copilot/run-paused";
+import { useSendAnswer } from "@/lib/copilot/use-send-answer";
+
+type FrontendTool = Parameters<typeof useFrontendTool>[0];
+
+/**
+ * The card a paused run draws, registered the way the app's approval card is: a human-in-the-loop
+ * tool, so the run's call waits on the card and the person's answer goes back as the call's result
+ * in the conversation's next run, through AG-UI, for any Bot.
+ *
+ * NEVER OFFERED TO THE MODEL (`available: false`). The harness puts the call on a run as it pauses;
+ * a Bot offered the tool could pause itself. Hidden from the agent, the tool is still the one the SDK
+ * runs for the call: live, when the person watched the run pause, and on opening the conversation
+ * later, when the SDK hands every human-in-the-loop call its turn left unanswered back to its handler
+ * (`connectAgent`'s restore). That is how a run nobody was watching is answered when they come back.
+ *
+ * ANSWERED ELSEWHERE IS ANSWERED HERE. A choice made in Slack, Teams or the Chief of Staff's Tasks is
+ * the same call's result, put in the thread by the server as it carries the turn on, so the card
+ * reads it as answered as soon as the conversation holds it, and after a reload.
+ *
+ * One waiting call per tool call, never one per tool (`usePersonWaits`): two paused conversations each
+ * answer their own.
+ */
+export function RunPausedTool() {
+  const { copilotkit } = useCopilotKit();
+  const { wait, respond } = usePersonWaits();
+  const handler = useCallback(
+    (_args: unknown, context?: ToolCallContext) => wait(context),
+    [wait],
+  );
+
+  // Created once: the SDK remounts a card whenever its render changes identity.
+  const [render] = useState(() => makeRunPausedRender(respond));
+
+  useFrontendTool({
+    name: RUN_PAUSED_TOOL,
+    description:
+      "AuroBot paused this run at its limit and is asking the person whether to keep going.",
+    parameters: RunPausedSchema,
+    available: false,
+    type: "human-in-the-loop",
+    handler,
+    render,
+  } as FrontendTool);
+  useForgetRenderOnUnmount(RUN_PAUSED_TOOL, copilotkit);
+  return null;
+}
+
+/** The card a paused run's call draws, made once. Exported for its tests. */
+export function makeRunPausedRender(respond: RespondToCall) {
+  // biome-ignore lint/correctness/noComponentHookFactories: made once, in useState, and handed to the SDK as the card's type.
+  return function RunPausedRender(props: Record<string, unknown>) {
+    const toolCallId =
+      typeof props.toolCallId === "string" ? props.toolCallId : "";
+    const { sending, error, send } = useSendAnswer((result) =>
+      respond(result, toolCallId),
+    );
+    // The contract's own answer, as every surface sends it.
+    const answer = (choice: PauseChoice) => void send(runPausedAnswer(choice));
+    // Read with the contract's reader; while its arguments are still arriving it is not yet asked.
+    const args =
+      props.status === "inProgress" ? null : runPausedArgsOf(props.args);
+    if (!args) {
+      const verdict = (props.args as { verdict?: unknown } | undefined)
+        ?.verdict;
+      return (
+        <RunPausedArriving
+          verdict={
+            (PAUSE_VERDICTS as readonly unknown[]).includes(verdict)
+              ? (verdict as PauseVerdict)
+              : undefined
+          }
+        />
+      );
+    }
+    const complete = props.status === "complete";
+    const answered = complete
+      ? (readPauseChoice(props.result) ?? "none")
+      : undefined;
+    return (
+      <RunPausedCard
+        answered={answered}
+        args={args}
+        error={error}
+        onAnswer={props.status === "executing" ? answer : undefined}
+        sending={sending}
+      />
+    );
+  };
+}
